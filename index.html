@@ -6,17 +6,17 @@
   <title>Eternamente</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-cream: #f8f2e8;
-      --paper-cream: #fcf8f0;
-      --wine-dark: #5c0a14;
-      --wine-main: #7a101d;
-      --wine-light: #9e1b2b;
-      --red-tint: rgba(168, 24, 38, 0.35);
-      --text-ink: #3b1318;
-      --text-muted: #7a4b50;
+      --red-bg: #BA3D35;
+      --red-dark: #8E2922;
+      --cream: #F5E2D7;
+      --cream-soft: #FBF1EB;
+      --blue-accent: #529BFC;
+      --blue-dark: #2F75D6;
+      --ink: #3B1815;
+      --ink-muted: #6E3E39;
     }
 
     * {
@@ -25,480 +25,704 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--bg-cream);
-      background-image: radial-gradient(rgba(122, 16, 29, 0.05) 1px, transparent 0);
-      background-size: 24px 24px;
-      color: var(--text-ink);
+      background-color: var(--red-bg);
+      color: var(--cream);
       font-family: 'Lora', Georgia, serif;
       min-height: 100vh;
+      padding: 2rem 1.2rem 4.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 2.5rem 1.25rem 4rem;
-      overflow-x: hidden;
     }
 
-    /* Seção do Spotify no Topo */
-    .music-section {
+    .container {
       width: 100%;
-      max-width: 460px;
-      margin-bottom: 2.5rem;
-      text-align: center;
+      max-width: 760px;
     }
 
-    .music-hint {
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--wine-main);
-      margin-bottom: 0.75rem;
-      font-weight: 500;
-    }
-
-    .spotify-wrapper {
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 10px 25px rgba(92, 10, 20, 0.12);
-      border: 1px solid rgba(122, 16, 29, 0.15);
-      background: #121212;
-    }
-
-    /* Container do Envelope Interativo */
-    .envelope-stage {
-      width: 100%;
-      max-width: 520px;
-      margin: 1rem auto 3.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      perspective: 1200px;
-    }
-
-    .envelope-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-      height: 290px;
-      background: var(--wine-dark);
-      border-radius: 6px;
-      box-shadow: 0 18px 38px rgba(74, 8, 16, 0.25);
-      cursor: pointer;
-      transition: transform 0.4s ease, margin-top 0.8s ease;
-    }
-
-    .envelope-wrapper:hover:not(.open) {
-      transform: translateY(-4px);
-    }
-
-    /* Aba superior do envelope */
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 165px;
-      background: linear-gradient(180deg, var(--wine-light) 0%, var(--wine-main) 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
-      z-index: 4;
-      border-top-left-radius: 6px;
-      border-top-right-radius: 6px;
-    }
-
-    /* Lacre de cera clicável */
-    .wax-seal {
-      position: absolute;
-      top: 132px;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #b82537, #6e0c18);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.25);
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--paper-cream);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-      border: 2px solid rgba(252, 248, 240, 0.2);
-    }
-
-    .envelope-wrapper:hover:not(.open) .wax-seal {
-      transform: translate(-50%, -50%) scale(1.08);
-    }
-
-    /* Bolso frontal do envelope */
-    .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .envelope-pocket::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--wine-main);
-      clip-path: polygon(0 0, 52% 55%, 0 100%);
-    }
-
-    .envelope-pocket::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: #6b0d19;
-      clip-path: polygon(100% 0, 48% 55%, 100% 100%);
-    }
-
-    .envelope-bottom {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg, #5e0b15 0%, var(--wine-main) 100%);
-      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-      z-index: 3;
-      border-bottom-left-radius: 6px;
-      border-bottom-right-radius: 6px;
-      pointer-events: none;
-    }
-
-    .tap-instruction {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-style: italic;
-      transition: opacity 0.4s ease;
-    }
-
-    /* Cartão Rendado Interno */
-    .lace-card {
-      position: absolute;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      width: 90%;
-      height: 250px;
-      background-color: var(--paper-cream);
-      z-index: 2;
-      padding: 16px;
-      border-radius: 4px;
-      box-shadow: 0 6px 20px rgba(59, 19, 24, 0.15);
-      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
-    }
-
-    /* Borda de renda delicada */
-    .lace-border {
-      width: 100%;
-      height: 100%;
-      border: 2px dashed rgba(122, 16, 29, 0.35);
-      outline: 4px dotted rgba(252, 248, 240, 0.95);
-      outline-offset: -2px;
-      padding: 1.5rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      background-image: radial-gradient(circle, rgba(122, 16, 29, 0.08) 1px, transparent 1px);
-      background-size: 10px 10px;
-    }
-
-    .lace-inner-sheet {
-      background: var(--paper-cream);
-      padding: 1.25rem;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-align: justify;
-      border: 1px solid rgba(122, 16, 29, 0.15);
-    }
-
-    /* Estado Aberto do Envelope */
-    .envelope-wrapper.open {
-      margin-top: 230px;
-      cursor: default;
-    }
-
-    .envelope-wrapper.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-
-    .envelope-wrapper.open .wax-seal {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .envelope-wrapper.open .lace-card {
-      bottom: 85px;
-      width: 106%;
+    /* Música no topo */
+    .music-box {
       max-width: 480px;
-      height: auto;
-      min-height: 360px;
-      z-index: 6;
-      box-shadow: 0 20px 45px rgba(59, 19, 24, 0.22);
+      margin: 0 auto 1.75rem;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 0.9rem;
+      border-radius: 16px;
+      border: 2px solid var(--blue-accent);
+      box-shadow: 0 10px 24px rgba(40, 8, 5, 0.25);
     }
 
-    .card-salutation {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.95rem;
-      color: var(--wine-main);
-      margin-bottom: 1rem;
+    .music-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red-dark);
+      margin-bottom: 0.55rem;
+      text-align: center;
       font-weight: 500;
     }
 
-    .card-main-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--wine-main);
-      text-align: center;
-      margin: 0.5rem 0 1.25rem;
-    }
-
-    .card-body {
-      font-size: 0.96rem;
-      line-height: 1.75;
-      color: var(--text-ink);
-      margin-bottom: 1.25rem;
-    }
-
-    .card-signature {
-      font-family: 'Caveat', cursive;
-      font-size: 1.6rem;
-      color: var(--wine-main);
-      text-align: center;
-      margin-top: 0.5rem;
-    }
-
-    /* Galeria Abaixo da Carta */
-    .gallery-section {
-      width: 100%;
-      max-width: 780px;
-      margin-top: 1.5rem;
-      text-align: center;
-    }
-
-    .gallery-title {
-      font-family: 'Caveat', cursive;
-      font-size: 2.2rem;
-      color: var(--wine-main);
-      margin-bottom: 0.35rem;
-    }
-
-    .gallery-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    /* Navegação por abas */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
       margin-bottom: 2rem;
     }
 
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .photo-card {
-      background: var(--paper-cream);
-      padding: 12px 12px 18px;
-      border-radius: 4px;
-      box-shadow: 0 10px 24px rgba(59, 19, 24, 0.1);
-      border: 1px solid rgba(122, 16, 29, 0.12);
+    .tab-btn {
+      background: var(--cream);
+      color: var(--ink);
+      border: 2px solid transparent;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      text-align: left;
+      transition: all 0.25s ease;
     }
 
-    .photo-card:hover {
-      transform: translateY(-5px) rotate(-1deg);
-      box-shadow: 0 16px 30px rgba(92, 10, 20, 0.18);
+    .tab-btn:hover {
+      border-color: var(--blue-accent);
+      transform: translateY(-1px);
     }
 
-    .photo-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background-color: #e8dcd0;
-      overflow: hidden;
-      border-radius: 2px;
-      margin-bottom: 0.85rem;
+    .tab-btn.active {
+      background: var(--blue-accent);
+      color: #FFFFFF;
+      border-color: var(--cream);
+      font-weight: 500;
+      box-shadow: 0 6px 16px rgba(82, 155, 252, 0.35);
     }
 
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    /* Botão minimalista antes da carta */
+    .surprise-trigger-wrap {
+      text-align: center;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .minimal-btn {
+      background: transparent;
+      color: var(--cream);
+      border: 1.5px solid var(--cream);
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      font-family: 'Lora', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .minimal-btn:hover {
+      background: var(--blue-accent);
+      border-color: var(--blue-accent);
+      color: #FFFFFF;
+    }
+
+    /* Carta */
+    .letter-panel {
+      display: none;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 2rem 1.75rem;
+      margin-bottom: 2.5rem;
+      border: 2px solid var(--blue-accent);
+      box-shadow: 0 14px 32px rgba(40, 8, 5, 0.28);
+      animation: fadeUp 0.4s ease;
+    }
+
+    .letter-panel.open {
       display: block;
-      filter: contrast(1.05) sepia(0.15);
     }
 
-    /* Filtro vermelho suave estilo referência */
-    .photo-frame::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--red-tint);
-      mix-blend-mode: multiply;
-      transition: opacity 0.35s ease;
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(186, 61, 53, 0.35);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+      color: var(--red-dark);
+      font-size: 0.95rem;
     }
 
-    .photo-card:hover .photo-frame::after {
-      opacity: 0.15;
+    .letter-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--red-bg);
+      text-align: center;
+      margin-bottom: 1.25rem;
+      line-height: 1.25;
     }
 
-    .photo-caption {
+    .letter-body {
+      font-size: 0.98rem;
+      line-height: 1.8;
+      text-align: justify;
+      margin-bottom: 1.35rem;
+    }
+
+    .letter-sign {
       font-family: 'Caveat', cursive;
-      font-size: 1.35rem;
-      color: var(--wine-main);
+      font-size: 1.7rem;
+      color: var(--blue-dark);
+      text-align: right;
+    }
+
+    /* Seções das abas */
+    .page-section {
+      display: none;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 2rem 1.6rem;
+      border: 2px solid var(--blue-accent);
+      box-shadow: 0 14px 32px rgba(40, 8, 5, 0.28);
+      animation: fadeUp 0.35s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--red-bg);
+      margin-bottom: 0.35rem;
       text-align: center;
     }
 
-    .photo-memory {
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: var(--text-ink);
+    .section-sub {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Aba Mapas */
+    .map-card {
+      background: var(--cream-soft);
+      border: 1.5px solid var(--blue-accent);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .map-card h3 {
+      color: var(--red-dark);
+      margin-bottom: 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    .map-card p {
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 260px;
+      border: 0;
+      border-radius: 10px;
+    }
+
+    /* Aba Nossas Memórias */
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .memory-card {
+      background: var(--cream-soft);
+      border: 1.5px solid rgba(186, 61, 53, 0.25);
+      border-radius: 12px;
+      padding: 10px 10px 14px;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue-accent);
+    }
+
+    .memory-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 0.7rem;
+      background: #e7cec0;
+    }
+
+    .memory-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: var(--red-bg);
+      text-align: center;
+    }
+
+    .memory-note {
+      display: none;
       margin-top: 0.5rem;
       padding-top: 0.5rem;
-      border-top: 1px dashed rgba(122, 16, 29, 0.2);
-      display: none;
+      border-top: 1px dashed var(--blue-accent);
+      font-size: 0.84rem;
+      line-height: 1.5;
     }
 
-    .photo-card.revealed .photo-memory {
+    .memory-card.open .memory-note {
       display: block;
-      animation: fadeIn 0.4s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
+    /* Aba Vales Presentes */
+    .vouchers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .voucher-card {
+      background: var(--cream-soft);
+      border: 2px dashed var(--red-bg);
+      border-radius: 14px;
+      padding: 1.15rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .voucher-card:hover {
+      border-color: var(--blue-accent);
+      transform: translateY(-3px);
+    }
+
+    .voucher-tag {
+      display: inline-block;
+      background: var(--blue-accent);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .voucher-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--red-bg);
+      margin-bottom: 0.35rem;
+    }
+
+    .voucher-desc {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .voucher-extra {
+      display: none;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(82, 155, 252, 0.45);
+    }
+
+    .voucher-card.opened .voucher-extra {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+
+    /* Jardim do Lírio */
+    .lily-stage {
+      margin-top: 0.6rem;
+      padding: 0.85rem;
+      background: var(--cream);
+      border-radius: 12px;
+      border: 1.5px solid var(--blue-accent);
+    }
+
+    .lily-flower {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 0.5rem;
+    }
+
+    .lily-message {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--red-dark);
+      line-height: 1.25;
+    }
+
+    /* Mini Joguinho */
+    .game-box {
+      background: var(--cream-soft);
+      border: 2px solid var(--blue-accent);
+      border-radius: 16px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+
+    .game-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--red-bg);
+      margin-bottom: 0.3rem;
+    }
+
+    .game-status {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      max-width: 380px;
+      margin: 0 auto 1rem;
+    }
+
+    .game-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 2px solid var(--red-bg);
+      background: var(--cream);
+      color: var(--red-bg);
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .game-tile.revealed,
+    .game-tile.matched {
+      background: var(--blue-accent);
+      border-color: var(--blue-dark);
+      color: #FFFFFF;
+    }
+
+    .action-btn {
+      background: var(--blue-accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-family: 'Lora', serif;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 500px) {
-      .envelope-wrapper {
-        height: 250px;
-      }
-      .envelope-wrapper.open {
-        margin-top: 260px;
-      }
-      .card-main-quote {
-        font-size: 1.4rem;
-      }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Player do Spotify (Eternamente - Gal Costa) -->
-  <section class="music-section">
-    <p class="music-hint">Aperte o play antes de abrir</p>
-    <div class="spotify-wrapper">
+  <div class="container">
+    <!-- Música na página principal -->
+    <section class="music-box">
+      <p class="music-label">Eternamente — Gal Costa</p>
       <iframe
         style="border-radius:12px"
-        src="https://open.spotify.com/embed/track/308573432?utm_source=generator&theme=0"
+        src="https://open.spotify.com/embed/track/1ngbz6irbfEmpsYcZhzX6L?utm_source=generator"
         width="100%"
         height="80"
         frameborder="0"
-        allowfullscreen=""
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         loading="lazy">
       </iframe>
+    </section>
+
+    <!-- Abas de navegação -->
+    <nav class="tabs-nav" aria-label="Seções do site">
+      <button class="tab-btn active" onclick="openTab('memorias', this)">nossas memorias</button>
+      <button class="tab-btn" onclick="openTab('mapas', this)">mapas</button>
+      <button class="tab-btn" onclick="openTab('vales', this)">presentes</button>
+    </nav>
+
+    <!-- Botão minimalista antes da carta -->
+    <div class="surprise-trigger-wrap">
+      <button class="minimal-btn" onclick="toggleLetter()">
+        ABRA A CARTINHA PARA UMA SURPRESA
+      </button>
     </div>
-  </section>
 
-  <!-- 2. Envelope Fechado que Abre ao Clicar -->
-  <main class="envelope-stage">
-    <div class="envelope-wrapper" id="envelope" onclick="abrirCarta()">
-      <div class="envelope-flap"></div>
-      <div class="wax-seal" title="Clique para abrir">♥</div>
+    <!-- Carta -->
+    <article class="letter-panel" id="letterPanel">
+      <div class="letter-header">
+        <span>Para você</span>
+        <span>com todo o meu coração</span>
+      </div>
 
-      <!-- Cartão Rendado Interno -->
-      <article class="lace-card">
-        <div class="lace-border">
-          <div class="lace-inner-sheet">
-            <div class="card-salutation">
-              <span>Para você,</span>
-              <span>:p</span>
-            </div>
+      <h1 class="letter-quote">Meu maior amor. Eu te amo com todo meu coração.</h1>
 
-            <h1 class="card-main-quote">
-              “Meu maior amor.<br />Eu te amo com todo meu coração.”
-            </h1>
+      <!-- EDITE O TEXTO DA SUA CARTA AQUI -->
+      <p class="letter-body">
+        Escrevi esse cantinho para reunir um pouco do que sinto por você e dos momentos que fazem a nossa história tão especial. Que cada detalhe aqui te lembre do quanto você é importante para mim e de como eu quero continuar vivendo cada capítulo ao seu lado.
+      </p>
 
-            <!-- EDITE O TEXTO DA SUA CARTA AQUI EMBAIXO -->
-            <p class="card-body">
-              Fiz esse cantinho só para guardar o que sinto por você. Cada detalhe, cada música e cada lembrança nossa mora aqui dentro. Obrigada por existir na minha vida e fazer tudo ter mais sentido.
-            </p>
+      <div class="letter-sign">Com amor, eternamente.</div>
+    </article>
 
-            <div class="card-signature">
-              com todo o meu amor
+    <!-- ABA 1: NOSSAS MEMÓRIAS -->
+    <section class="page-section active" id="tab-memorias">
+      <h2 class="section-title">Nossas Memórias</h2>
+      <p class="section-sub">Toque em cada foto para ler o que ficou guardado nela</p>
+
+      <div class="memories-grid">
+        <div class="memory-card" onclick="this.classList.toggle('open')">
+          <!-- Troque src="..." pelo nome da sua foto enviada ao GitHub, ex: foto1.jpg -->
+          <img class="memory-photo" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Memória 1" />
+          <p class="memory-caption">nosso começo</p>
+          <p class="memory-note">Escreva aqui o que você sente ao lembrar dessa foto.</p>
+        </div>
+
+        <div class="memory-card" onclick="this.classList.toggle('open')">
+          <img class="memory-photo" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Memória 2" />
+          <p class="memory-caption">dias inesquecíveis</p>
+          <p class="memory-note">Escreva aqui uma história desse dia especial.</p>
+        </div>
+
+        <div class="memory-card" onclick="this.classList.toggle('open')">
+          <img class="memory-photo" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80" alt="Memória 3" />
+          <p class="memory-caption">eternamente</p>
+          <p class="memory-note">Escreva aqui um desejo ou lembrança que você quer guardar para sempre.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: MAPAS -->
+    <section class="page-section" id="tab-mapas">
+      <h2 class="section-title">Mapas</h2>
+      <p class="section-sub">Lugares que marcam a nossa história</p>
+
+      <div class="map-card">
+        <h3>Nosso cantinho favorito</h3>
+        <p>Você pode editar o nome do lugar, a história e o endereço do mapa quando quiser.</p>
+        <iframe
+          class="map-frame"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-43.25%2C-22.98%2C-43.15%2C-22.90&layer=mapnik">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- ABA 3: VALES PRESENTES -->
+    <section class="page-section" id="tab-vales">
+      <h2 class="section-title">Vales Presentes</h2>
+      <p class="section-sub">6 vales especiais para você resgatar quando quiser</p>
+
+      <div class="vouchers-grid">
+        <!-- VALE 1: JARDIM (com lírio ao tocar) -->
+        <div class="voucher-card" onclick="this.classList.toggle('opened')">
+          <span class="voucher-tag">Vale 01</span>
+          <h3 class="voucher-title">Jardim</h3>
+          <p class="voucher-desc">Toque aqui para fazer surgir uma flor</p>
+
+          <div class="voucher-extra">
+            <div class="lily-stage">
+              <svg class="lily-flower" viewBox="0 0 100 100" aria-label="Flor de lírio">
+                <!-- Caule e folhas -->
+                <path d="M50 52 L50 94" stroke="#3B7A47" stroke-width="4" stroke-linecap="round" fill="none" />
+                <path d="M50 76 Q30 70 24 82 Q36 86 50 76 Z" fill="#4C9659" />
+                <path d="M50 72 Q70 66 76 78 Q64 82 50 72 Z" fill="#4C9659" />
+                <!-- Pétalas do lírio -->
+                <path d="M50 52 C32 42 22 20 34 10 C44 18 48 34 50 52 Z" fill="#FBF1EB" stroke="#BA3D35" stroke-width="1.8" />
+                <path d="M50 52 C68 42 78 20 66 10 C56 18 52 34 50 52 Z" fill="#FBF1EB" stroke="#BA3D35" stroke-width="1.8" />
+                <path d="M50 52 C26 48 12 36 16 24 C30 26 42 38 50 52 Z" fill="#F5E2D7" stroke="#BA3D35" stroke-width="1.8" />
+                <path d="M50 52 C74 48 88 36 84 24 C70 26 58 38 50 52 Z" fill="#F5E2D7" stroke="#BA3D35" stroke-width="1.8" />
+                <path d="M50 52 C38 34 44 12 50 6 C56 12 62 34 50 52 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.8" />
+                <!-- Estames -->
+                <line x1="50" y1="50" x2="42" y2="30" stroke="#D98A2B" stroke-width="2" />
+                <circle cx="42" cy="29" r="3" fill="#BA3D35" />
+                <line x1="50" y1="50" x2="58" y2="30" stroke="#D98A2B" stroke-width="2" />
+                <circle cx="58" cy="29" r="3" fill="#BA3D35" />
+              </svg>
+              <!-- EDITE A MENSAGEM DO LÍRIO AQUI -->
+              <p class="lily-message">Um lírio para lembrar que o meu amor por você floresce todos os dias.</p>
             </div>
           </div>
         </div>
-      </article>
 
-      <div class="envelope-pocket"></div>
-      <div class="envelope-bottom"></div>
-    </div>
-
-    <p class="tap-instruction" id="tapInstruction">Toque no selo para abrir a carta</p>
-  </main>
-
-  <!-- 3. Galeria de Fotos Abaixo da Carta -->
-  <section class="gallery-section">
-    <h2 class="gallery-title">nossas memórias</h2>
-    <p class="gallery-subtitle">clique nas fotos para ler o que cada momento guarda</p>
-
-    <div class="photo-grid">
-      <!-- FOTO 1: troque o link em src="..." pelo nome da sua foto (ex: foto1.jpg) -->
-      <div class="photo-card" onclick="this.classList.toggle('revealed')">
-        <div class="photo-frame">
-          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Memória 1" />
+        <!-- VALE 2 -->
+        <div class="voucher-card" onclick="this.classList.toggle('opened')">
+          <span class="voucher-tag">Vale 02</span>
+          <h3 class="voucher-title">Vale Café &amp; Conversa</h3>
+          <p class="voucher-desc">Toque para resgatar</p>
+          <div class="voucher-extra">
+            <p class="voucher-desc">Válido para uma tarde tranquila conversando sem pressa sobre tudo.</p>
+          </div>
         </div>
-        <p class="photo-caption">nosso começo</p>
-        <p class="photo-memory">Escreva aqui uma lembrança especial sobre essa primeira foto.</p>
+
+        <!-- VALE 3 -->
+        <div class="voucher-card" onclick="this.classList.toggle('opened')">
+          <span class="voucher-tag">Vale 03</span>
+          <h3 class="voucher-title">Vale Cinema / Filme</h3>
+          <p class="voucher-desc">Toque para resgatar</p>
+          <div class="voucher-extra">
+            <p class="voucher-desc">Você escolhe o filme e eu cuido do resto.</p>
+          </div>
+        </div>
+
+        <!-- VALE 4 -->
+        <div class="voucher-card" onclick="this.classList.toggle('opened')">
+          <span class="voucher-tag">Vale 04</span>
+          <h3 class="voucher-title">Vale Passeio</h3>
+          <p class="voucher-desc">Toque para resgatar</p>
+          <div class="voucher-extra">
+            <p class="voucher-desc">Um passeio especial para criarmos mais uma memória juntos.</p>
+          </div>
+        </div>
+
+        <!-- VALE 5 -->
+        <div class="voucher-card" onclick="this.classList.toggle('opened')">
+          <span class="voucher-tag">Vale 05</span>
+          <h3 class="voucher-title">Vale Mimo</h3>
+          <p class="voucher-desc">Toque para resgatar</p>
+          <div class="voucher-extra">
+            <p class="voucher-desc">Um mimo surpresa só porque eu amo te ver sorrir.</p>
+          </div>
+        </div>
+
+        <!-- VALE 6 -->
+        <div class="voucher-card" onclick="this.classList.toggle('opened')">
+          <span class="voucher-tag">Vale 06</span>
+          <h3 class="voucher-title">Vale Livre</h3>
+          <p class="voucher-desc">Toque para resgatar</p>
+          <div class="voucher-extra">
+            <p class="voucher-desc">Vale qualquer pedido especial do seu coração.</p>
+          </div>
+        </div>
       </div>
 
-      <!-- FOTO 2 -->
-      <div class="photo-card" onclick="this.classList.toggle('revealed')">
-        <div class="photo-frame">
-          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Memória 2" />
-        </div>
-        <p class="photo-caption">um dia inesquecível</p>
-        <p class="photo-memory">Escreva aqui o que você mais ama lembrar desse dia juntos.</p>
+      <!-- Mini Joguinho da Memória -->
+      <div class="game-box">
+        <h3 class="game-title">Mini Joguinho: Encontre os Pares</h3>
+        <p class="game-status" id="gameStatus">Encontre todos os 4 pares para revelar uma surpresa</p>
+        <div class="game-board" id="gameBoard"></div>
+        <button class="action-btn" onclick="startGame()">Reiniciar joguinho</button>
       </div>
-
-      <!-- FOTO 3 -->
-      <div class="photo-card" onclick="this.classList.toggle('revealed')">
-        <div class="photo-frame">
-          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80" alt="Memória 3" />
-        </div>
-        <p class="photo-caption">eternamente nós</p>
-        <p class="photo-memory">Escreva aqui um desejo ou promessa para o futuro de vocês.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <script>
-    function abrirCarta() {
-      const envelope = document.getElementById('envelope');
-      const instruction = document.getElementById('tapInstruction');
-      if (!envelope.classList.contains('open')) {
-        envelope.classList.add('open');
-        instruction.style.opacity = '0';
+    function toggleLetter() {
+      const panel = document.getElementById('letterPanel');
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
-  </script>
 
+    function openTab(tabName, btnElement) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById('tab-' + tabName);
+      if (target) {
+        target.classList.add('active');
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+    }
+
+    // Mini joguinho de memória (8 cartas = 4 pares)
+    const symbols = ['♥', '✿', '♪', '★'];
+    let cards = [];
+    let flipped = [];
+    let matchedCount = 0;
+    let lockBoard = false;
+
+    function startGame() {
+      const board = document.getElementById('gameBoard');
+      const status = document.getElementById('gameStatus');
+      board.innerHTML = '';
+      matchedCount = 0;
+      flipped = [];
+      lockBoard = false;
+      status.textContent = 'Encontre todos os 4 pares para revelar uma surpresa';
+
+      cards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+
+      cards.forEach((sym, index) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'game-tile';
+        tile.dataset.symbol = sym;
+        tile.dataset.index = index;
+        tile.textContent = '?';
+        tile.onclick = () => flipTile(tile);
+        board.appendChild(tile);
+      });
+    }
+
+    function flipTile(tile) {
+      if (lockBoard) return;
+      if (tile.classList.contains('revealed') || tile.classList.contains('matched')) return;
+
+      tile.classList.add('revealed');
+      tile.textContent = tile.dataset.symbol;
+      flipped.push(tile);
+
+      if (flipped.length === 2) {
+        lockBoard = true;
+        const [first, second] = flipped;
+        if (first.dataset.symbol === second.dataset.symbol) {
+          first.classList.add('matched');
+          second.classList.add('matched');
+          matchedCount += 1;
+          flipped = [];
+          lockBoard = false;
+
+          if (matchedCount === symbols.length) {
+            document.getElementById('gameStatus').textContent =
+              'Parabéns! Você completou o jogo — eu te amo com todo meu coração!';
+          }
+        } else {
+          setTimeout(() => {
+            first.classList.remove('revealed');
+            second.classList.remove('revealed');
+            first.textContent = '?';
+            second.textContent = '?';
+            flipped = [];
+            lockBoard = false;
+          }, 650);
+        }
+      }
+    }
+
+    startGame();
+  </script>
 </body>
 </html>
