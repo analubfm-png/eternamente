@@ -6,17 +6,17 @@
   <title>Eternamente</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --red-bg: #BA3D35;
-      --red-dark: #8E2922;
+      --bg-red: #BA3D35;
+      --red-deep: #962E27;
       --cream: #F5E2D7;
-      --cream-soft: #FBF1EB;
-      --blue-accent: #529BFC;
-      --blue-dark: #2F75D6;
-      --ink: #3B1815;
-      --ink-muted: #6E3E39;
+      --cream-light: #FBF1EB;
+      --blue: #529BFC;
+      --blue-deep: #327CE0;
+      --ink: #2B110F;
+      --ink-soft: #63332F;
     }
 
     * {
@@ -30,383 +30,418 @@
     }
 
     body {
-      background-color: var(--red-bg);
+      background-color: var(--bg-red);
       color: var(--cream);
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
       min-height: 100vh;
-      padding: 2rem 1.2rem 4.5rem;
+      padding: 2.5rem 1.25rem 5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Times New Roman', Times, Georgia, serif;
+      font-weight: 400;
     }
 
     .container {
       width: 100%;
-      max-width: 760px;
+      max-width: 720px;
     }
 
-    /* Música no topo */
-    .music-box {
-      max-width: 480px;
-      margin: 0 auto 1.75rem;
+    /* 1. SEÇÃO VINIL + SPOTIFY */
+    .vinyl-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
       background: var(--cream);
       color: var(--ink);
-      padding: 0.9rem;
+      padding: 1.25rem 1.5rem;
       border-radius: 16px;
-      border: 2px solid var(--blue-accent);
-      box-shadow: 0 10px 24px rgba(40, 8, 5, 0.25);
+      margin-bottom: 2.25rem;
+      border: 1px solid rgba(245, 226, 215, 0.3);
+      box-shadow: 0 12px 30px rgba(43, 17, 15, 0.18);
     }
 
-    .music-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--red-dark);
-      margin-bottom: 0.55rem;
-      text-align: center;
-      font-weight: 500;
-    }
-
-    /* Navegação por abas */
-    .tabs-nav {
+    .vinyl-disc {
+      width: 96px;
+      height: 96px;
+      min-width: 96px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle at center,
+        #181818 0px,
+        #181818 3px,
+        #262626 4px,
+        #141414 6px
+      );
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
-      gap: 0.65rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      animation: spinVinyl 12s linear infinite;
+    }
+
+    .vinyl-disc::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .vinyl-label {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-red);
+      border: 2px solid var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-hole {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cream);
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spotify-side {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .vinyl-caption {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .blue-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+
+    /* 2. BOTÃO MINIMALISTA + CARTA */
+    .letter-trigger-area {
+      text-align: center;
       margin-bottom: 2rem;
     }
 
-    .tab-btn {
-      background: var(--cream);
-      color: var(--ink);
-      border: 2px solid transparent;
-      padding: 0.6rem 1.15rem;
-      border-radius: 999px;
-      font-family: 'Lora', serif;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--blue-accent);
-      transform: translateY(-1px);
-    }
-
-    .tab-btn.active {
-      background: var(--blue-accent);
-      color: #FFFFFF;
-      border-color: var(--cream);
-      font-weight: 500;
-      box-shadow: 0 6px 16px rgba(82, 155, 252, 0.35);
-    }
-
-    /* Botão minimalista antes da carta */
-    .surprise-trigger-wrap {
-      text-align: center;
-      margin: 1.5rem 0 2rem;
-    }
-
-    .minimal-btn {
+    .minimal-trigger {
       background: transparent;
       color: var(--cream);
-      border: 1.5px solid var(--cream);
-      padding: 0.85rem 1.5rem;
+      border: 1px solid var(--cream);
+      padding: 0.85rem 1.75rem;
       border-radius: 999px;
-      font-family: 'Lora', serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
-    .minimal-btn:hover {
-      background: var(--blue-accent);
-      border-color: var(--blue-accent);
+    .minimal-trigger:hover {
+      background: var(--blue);
+      border-color: var(--blue);
       color: #FFFFFF;
     }
 
-    /* Carta */
-    .letter-panel {
+    .letter-box {
       display: none;
       background: var(--cream);
       color: var(--ink);
-      border-radius: 18px;
-      padding: 2rem 1.75rem;
+      border-radius: 14px;
+      padding: 2.25rem 2rem;
       margin-bottom: 2.5rem;
-      border: 2px solid var(--blue-accent);
-      box-shadow: 0 14px 32px rgba(40, 8, 5, 0.28);
-      animation: fadeUp 0.4s ease;
+      border-top: 4px solid var(--blue);
+      box-shadow: 0 14px 34px rgba(43, 17, 15, 0.2);
+      animation: fadeSlide 0.4s ease;
     }
 
-    .letter-panel.open {
+    .letter-box.open {
       display: block;
     }
 
-    .letter-header {
+    .letter-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px dashed rgba(186, 61, 53, 0.35);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.25rem;
-      color: var(--red-dark);
-      font-size: 0.95rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(186, 61, 53, 0.2);
     }
 
-    .letter-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
-      font-weight: 600;
-      color: var(--red-bg);
+    .letter-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.85rem;
+      color: var(--bg-red);
       text-align: center;
       margin-bottom: 1.25rem;
       line-height: 1.25;
     }
 
-    .letter-body {
-      font-size: 0.98rem;
-      line-height: 1.8;
+    .letter-text {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
       text-align: justify;
-      margin-bottom: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
     }
 
     .letter-sign {
-      font-family: 'Caveat', cursive;
-      font-size: 1.7rem;
-      color: var(--blue-dark);
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--blue-deep);
       text-align: right;
     }
 
-    /* Seções das abas */
-    .page-section {
-      display: none;
-      background: var(--cream);
-      color: var(--ink);
-      border-radius: 18px;
-      padding: 2rem 1.6rem;
-      border: 2px solid var(--blue-accent);
-      box-shadow: 0 14px 32px rgba(40, 8, 5, 0.28);
-      animation: fadeUp 0.35s ease;
-    }
-
-    .page-section.active {
-      display: block;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      color: var(--red-bg);
-      margin-bottom: 0.35rem;
-      text-align: center;
-    }
-
-    .section-sub {
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--ink-muted);
+    /* 3. ABAS DE NAVEGAÇÃO */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
       margin-bottom: 1.75rem;
     }
 
-    /* Aba Mapas */
-    .map-card {
-      background: var(--cream-soft);
-      border: 1.5px solid var(--blue-accent);
+    .tab-pill {
+      background: rgba(245, 226, 215, 0.14);
+      color: var(--cream);
+      border: 1px solid rgba(245, 226, 215, 0.45);
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-pill:hover {
+      border-color: var(--cream);
+      background: rgba(245, 226, 215, 0.24);
+    }
+
+    .tab-pill.active {
+      background: var(--cream);
+      color: var(--bg-red);
+      border-color: var(--cream);
+      font-weight: 500;
+    }
+
+    .tab-pill.active .pill-accent {
+      background: var(--blue);
+    }
+
+    /* PAINÉIS DAS ABAS */
+    .tab-panel {
+      display: none;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 2.25rem 1.75rem;
+      box-shadow: 0 14px 34px rgba(43, 17, 15, 0.2);
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel-title {
+      font-size: 2rem;
+      color: var(--bg-red);
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .panel-subtitle {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin: 0 auto 2rem;
+    }
+
+    /* ABA MAPAS MINIMALISTA */
+    .minimal-map-canvas {
+      background: var(--cream-light);
+      border: 1px solid rgba(186, 61, 53, 0.22);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .map-pin:hover circle.pin-outer {
+      fill: var(--blue);
+    }
+
+    .places-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .place-item {
+      background: var(--cream-light);
+      border: 1px solid rgba(186, 61, 53, 0.18);
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .place-item:hover,
+    .place-item.selected {
+      background: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .place-name {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.15rem;
+      color: var(--bg-red);
+      margin-bottom: 0.25rem;
+    }
+
+    .place-caption {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    /* ABA JARDIM (LÍRIO) */
+    .garden-stage {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .garden-btn {
+      background: var(--blue);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .garden-btn:hover {
+      background: var(--blue-deep);
+      transform: translateY(-2px);
+    }
+
+    .lily-reveal {
+      display: none;
+      margin-top: 2rem;
+      padding: 2rem 1.5rem;
+      background: var(--cream-light);
+      border: 1px solid rgba(82, 155, 252, 0.5);
       border-radius: 14px;
-      padding: 1.25rem;
+      animation: riseBloom 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lily-reveal.bloomed {
+      display: block;
+    }
+
+    @keyframes riseBloom {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .lily-art {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .lily-text {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: var(--ink);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ABA JOGUINHO */
+    .game-container {
+      text-align: center;
+    }
+
+    .game-info {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
       margin-bottom: 1.25rem;
     }
 
-    .map-card h3 {
-      color: var(--red-dark);
-      margin-bottom: 0.4rem;
-      font-size: 1.1rem;
-    }
-
-    .map-card p {
-      font-size: 0.9rem;
-      margin-bottom: 0.85rem;
-      color: var(--ink-muted);
-    }
-
-    .map-frame {
-      width: 100%;
-      height: 260px;
-      border: 0;
-      border-radius: 10px;
-    }
-
-    /* Aba Nossas Memórias */
-    .memories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .memory-card {
-      background: var(--cream-soft);
-      border: 1.5px solid rgba(186, 61, 53, 0.25);
-      border-radius: 12px;
-      padding: 10px 10px 14px;
-      cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .memory-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--blue-accent);
-    }
-
-    .memory-photo {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 8px;
-      display: block;
-      margin-bottom: 0.7rem;
-      background: #e7cec0;
-    }
-
-    .memory-caption {
-      font-family: 'Caveat', cursive;
-      font-size: 1.4rem;
-      color: var(--red-bg);
-      text-align: center;
-    }
-
-    .memory-note {
-      display: none;
-      margin-top: 0.5rem;
-      padding-top: 0.5rem;
-      border-top: 1px dashed var(--blue-accent);
-      font-size: 0.84rem;
-      line-height: 1.5;
-    }
-
-    .memory-card.open .memory-note {
-      display: block;
-    }
-
-    /* Aba Vales Presentes */
-    .vouchers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1.15rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .voucher-card {
-      background: var(--cream-soft);
-      border: 2px dashed var(--red-bg);
-      border-radius: 14px;
-      padding: 1.15rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .voucher-card:hover {
-      border-color: var(--blue-accent);
-      transform: translateY(-3px);
-    }
-
-    .voucher-tag {
-      display: inline-block;
-      background: var(--blue-accent);
-      color: #FFFFFF;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 0.55rem;
-    }
-
-    .voucher-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: var(--red-bg);
-      margin-bottom: 0.35rem;
-    }
-
-    .voucher-desc {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-    }
-
-    .voucher-extra {
-      display: none;
-      margin-top: 0.85rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid rgba(82, 155, 252, 0.45);
-    }
-
-    .voucher-card.opened .voucher-extra {
-      display: block;
-      animation: fadeUp 0.35s ease;
-    }
-
-    /* Jardim do Lírio */
-    .lily-stage {
-      margin-top: 0.6rem;
-      padding: 0.85rem;
-      background: var(--cream);
-      border-radius: 12px;
-      border: 1.5px solid var(--blue-accent);
-    }
-
-    .lily-flower {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 0.5rem;
-    }
-
-    .lily-message {
-      font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
-      color: var(--red-dark);
-      line-height: 1.25;
-    }
-
-    /* Mini Joguinho */
-    .game-box {
-      background: var(--cream-soft);
-      border: 2px solid var(--blue-accent);
-      border-radius: 16px;
-      padding: 1.4rem;
-      text-align: center;
-    }
-
-    .game-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      color: var(--red-bg);
-      margin-bottom: 0.3rem;
-    }
-
-    .game-status {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      margin-bottom: 1rem;
-    }
-
-    .game-board {
+    .memory-board {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.65rem;
-      max-width: 380px;
-      margin: 0 auto 1rem;
+      gap: 0.7rem;
+      max-width: 360px;
+      margin: 0 auto 1.5rem;
     }
 
-    .game-tile {
+    .tile {
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      border: 2px solid var(--red-bg);
-      background: var(--cream);
-      color: var(--red-bg);
+      border-radius: 10px;
+      border: 1px solid var(--bg-red);
+      background: var(--cream-light);
+      color: var(--bg-red);
+      font-family: 'Times New Roman', serif;
       font-size: 1.5rem;
       cursor: pointer;
       display: flex;
@@ -415,314 +450,537 @@
       transition: all 0.2s ease;
     }
 
-    .game-tile.revealed,
-    .game-tile.matched {
-      background: var(--blue-accent);
-      border-color: var(--blue-dark);
+    .tile.open,
+    .tile.done {
+      background: var(--blue);
+      border-color: var(--blue);
       color: #FFFFFF;
     }
 
-    .action-btn {
-      background: var(--blue-accent);
-      color: #FFFFFF;
-      border: none;
-      padding: 0.65rem 1.25rem;
+    .reset-btn {
+      background: transparent;
+      color: var(--bg-red);
+      border: 1px solid var(--bg-red);
+      padding: 0.6rem 1.3rem;
       border-radius: 999px;
-      font-family: 'Lora', serif;
-      font-size: 0.88rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
-    .action-btn:hover {
-      background: var(--blue-dark);
+    .reset-btn:hover {
+      background: var(--bg-red);
+      color: var(--cream);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
+    /* ABA PRESENTES (ÚLTIMA ABA) */
+    .vouchers-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .voucher {
+      background: var(--cream-light);
+      border: 1px solid rgba(186, 61, 53, 0.25);
+      border-radius: 12px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .voucher:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .voucher-num {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .voucher-name {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.35rem;
+      color: var(--bg-red);
+      margin-bottom: 0.3rem;
+    }
+
+    .voucher-hint {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .voucher-detail {
+      display: none;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed rgba(186, 61, 53, 0.25);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .voucher.revealed .voucher-detail {
+      display: block;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .voucher.revealed .voucher-hint {
+      display: none;
+    }
+
+    /* Aviso especial antes do 6º vale */
+    .final-prelude {
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+      margin: 1.5rem 0 1.25rem;
+      border-top: 1px solid rgba(186, 61, 53, 0.22);
+      border-bottom: 1px solid rgba(186, 61, 53, 0.22);
+    }
+
+    .final-prelude p {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--ink);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* 6º Vale Especial */
+    .final-voucher {
+      background: #FFFFFF;
+      border: 2px solid var(--blue);
+      border-radius: 14px;
+      padding: 1.6rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(82, 155, 252, 0.18);
+      transition: transform 0.25s ease;
+    }
+
+    .final-voucher:hover {
+      transform: translateY(-2px);
+    }
+
+    .final-voucher .voucher-name {
+      font-size: 1.6rem;
+      color: var(--bg-red);
+    }
+
+    .final-voucher.revealed {
+      background: var(--bg-red);
+      color: var(--cream);
+      border-color: var(--blue);
+    }
+
+    .final-voucher.revealed .voucher-num {
+      color: var(--cream);
+    }
+
+    .final-voucher.revealed .voucher-name {
+      color: var(--cream);
+    }
+
+    .final-voucher.revealed .voucher-detail {
+      color: var(--cream);
+      border-top-color: rgba(245, 226, 215, 0.35);
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 540px) {
+      .vinyl-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .vinyl-caption {
+        justify-content: center;
+      }
+      .letter-box {
+        padding: 1.75rem 1.25rem;
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <!-- Música na página principal -->
-    <section class="music-box">
-      <p class="music-label">Eternamente — Gal Costa</p>
-      <iframe
-        style="border-radius:12px"
-        src="https://open.spotify.com/embed/track/1ngbz6irbfEmpsYcZhzX6L?utm_source=generator"
-        width="100%"
-        height="80"
-        frameborder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
-    </section>
 
-    <!-- Abas de navegação -->
-    <nav class="tabs-nav" aria-label="Seções do site">
-      <button class="tab-btn active" onclick="openTab('memorias', this)">nossas memorias</button>
-      <button class="tab-btn" onclick="openTab('mapas', this)">mapas</button>
-      <button class="tab-btn" onclick="openTab('vales', this)">presentes</button>
-    </nav>
-
-    <!-- Botão minimalista antes da carta -->
-    <div class="surprise-trigger-wrap">
-      <button class="minimal-btn" onclick="toggleLetter()">
-        ABRA A CARTINHA PARA UMA SURPRESA
-      </button>
-    </div>
-
-    <!-- Carta -->
-    <article class="letter-panel" id="letterPanel">
-      <div class="letter-header">
-        <span>Para você</span>
-        <span>com todo o meu coração</span>
-      </div>
-
-      <h1 class="letter-quote">Meu maior amor. Eu te amo com todo meu coração.</h1>
-
-      <!-- EDITE O TEXTO DA SUA CARTA AQUI -->
-      <p class="letter-body">
-        Escrevi esse cantinho para reunir um pouco do que sinto por você e dos momentos que fazem a nossa história tão especial. Que cada detalhe aqui te lembre do quanto você é importante para mim e de como eu quero continuar vivendo cada capítulo ao seu lado.
-      </p>
-
-      <div class="letter-sign">Com amor, eternamente.</div>
-    </article>
-
-    <!-- ABA 1: NOSSAS MEMÓRIAS -->
-    <section class="page-section active" id="tab-memorias">
-      <h2 class="section-title">Nossas Memórias</h2>
-      <p class="section-sub">Toque em cada foto para ler o que ficou guardado nela</p>
-
-      <div class="memories-grid">
-        <div class="memory-card" onclick="this.classList.toggle('open')">
-          <!-- Troque src="..." pelo nome da sua foto enviada ao GitHub, ex: foto1.jpg -->
-          <img class="memory-photo" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Memória 1" />
-          <p class="memory-caption">nosso começo</p>
-          <p class="memory-note">Escreva aqui o que você sente ao lembrar dessa foto.</p>
-        </div>
-
-        <div class="memory-card" onclick="this.classList.toggle('open')">
-          <img class="memory-photo" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Memória 2" />
-          <p class="memory-caption">dias inesquecíveis</p>
-          <p class="memory-note">Escreva aqui uma história desse dia especial.</p>
-        </div>
-
-        <div class="memory-card" onclick="this.classList.toggle('open')">
-          <img class="memory-photo" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80" alt="Memória 3" />
-          <p class="memory-caption">eternamente</p>
-          <p class="memory-note">Escreva aqui um desejo ou lembrança que você quer guardar para sempre.</p>
+    <!-- MÚSICA COM ESTÉTICA DE VINIL -->
+    <section class="vinyl-section" aria-label="Trilha sonora">
+      <div class="vinyl-disc" aria-hidden="true">
+        <div class="vinyl-label">
+          <div class="vinyl-hole"></div>
         </div>
       </div>
-    </section>
 
-    <!-- ABA 2: MAPAS -->
-    <section class="page-section" id="tab-mapas">
-      <h2 class="section-title">Mapas</h2>
-      <p class="section-sub">Lugares que marcam a nossa história</p>
-
-      <div class="map-card">
-        <h3>Nosso cantinho favorito</h3>
-        <p>Você pode editar o nome do lugar, a história e o endereço do mapa quando quiser.</p>
+      <div class="spotify-side">
+        <p class="vinyl-caption">
+          <span class="blue-dot"></span>
+          Lado A &bull; Eternamente — Gal Costa
+        </p>
         <iframe
-          class="map-frame"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=-43.25%2C-22.98%2C-43.15%2C-22.90&layer=mapnik">
+          style="border-radius:10px"
+          src="https://open.spotify.com/embed/track/1ngbz6irbfEmpsYcZhzX6L?utm_source=generator"
+          width="100%"
+          height="80"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
         </iframe>
       </div>
     </section>
 
-    <!-- ABA 3: VALES PRESENTES -->
-    <section class="page-section" id="tab-vales">
-      <h2 class="section-title">Vales Presentes</h2>
-      <p class="section-sub">6 vales especiais para você resgatar quando quiser</p>
+    <!-- BOTÃO MINIMALISTA ANTES DA CARTA -->
+    <div class="letter-trigger-area">
+      <button class="minimal-trigger" onclick="toggleLetter()">
+        ABRA A CARTINHA PARA UMA SURPRESA
+      </button>
+    </div>
 
-      <div class="vouchers-grid">
-        <!-- VALE 1: JARDIM (com lírio ao tocar) -->
-        <div class="voucher-card" onclick="this.classList.toggle('opened')">
-          <span class="voucher-tag">Vale 01</span>
-          <h3 class="voucher-title">Jardim</h3>
-          <p class="voucher-desc">Toque aqui para fazer surgir uma flor</p>
-
-          <div class="voucher-extra">
-            <div class="lily-stage">
-              <svg class="lily-flower" viewBox="0 0 100 100" aria-label="Flor de lírio">
-                <!-- Caule e folhas -->
-                <path d="M50 52 L50 94" stroke="#3B7A47" stroke-width="4" stroke-linecap="round" fill="none" />
-                <path d="M50 76 Q30 70 24 82 Q36 86 50 76 Z" fill="#4C9659" />
-                <path d="M50 72 Q70 66 76 78 Q64 82 50 72 Z" fill="#4C9659" />
-                <!-- Pétalas do lírio -->
-                <path d="M50 52 C32 42 22 20 34 10 C44 18 48 34 50 52 Z" fill="#FBF1EB" stroke="#BA3D35" stroke-width="1.8" />
-                <path d="M50 52 C68 42 78 20 66 10 C56 18 52 34 50 52 Z" fill="#FBF1EB" stroke="#BA3D35" stroke-width="1.8" />
-                <path d="M50 52 C26 48 12 36 16 24 C30 26 42 38 50 52 Z" fill="#F5E2D7" stroke="#BA3D35" stroke-width="1.8" />
-                <path d="M50 52 C74 48 88 36 84 24 C70 26 58 38 50 52 Z" fill="#F5E2D7" stroke="#BA3D35" stroke-width="1.8" />
-                <path d="M50 52 C38 34 44 12 50 6 C56 12 62 34 50 52 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.8" />
-                <!-- Estames -->
-                <line x1="50" y1="50" x2="42" y2="30" stroke="#D98A2B" stroke-width="2" />
-                <circle cx="42" cy="29" r="3" fill="#BA3D35" />
-                <line x1="50" y1="50" x2="58" y2="30" stroke="#D98A2B" stroke-width="2" />
-                <circle cx="58" cy="29" r="3" fill="#BA3D35" />
-              </svg>
-              <!-- EDITE A MENSAGEM DO LÍRIO AQUI -->
-              <p class="lily-message">Um lírio para lembrar que o meu amor por você floresce todos os dias.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- VALE 2 -->
-        <div class="voucher-card" onclick="this.classList.toggle('opened')">
-          <span class="voucher-tag">Vale 02</span>
-          <h3 class="voucher-title">Vale Café &amp; Conversa</h3>
-          <p class="voucher-desc">Toque para resgatar</p>
-          <div class="voucher-extra">
-            <p class="voucher-desc">Válido para uma tarde tranquila conversando sem pressa sobre tudo.</p>
-          </div>
-        </div>
-
-        <!-- VALE 3 -->
-        <div class="voucher-card" onclick="this.classList.toggle('opened')">
-          <span class="voucher-tag">Vale 03</span>
-          <h3 class="voucher-title">Vale Cinema / Filme</h3>
-          <p class="voucher-desc">Toque para resgatar</p>
-          <div class="voucher-extra">
-            <p class="voucher-desc">Você escolhe o filme e eu cuido do resto.</p>
-          </div>
-        </div>
-
-        <!-- VALE 4 -->
-        <div class="voucher-card" onclick="this.classList.toggle('opened')">
-          <span class="voucher-tag">Vale 04</span>
-          <h3 class="voucher-title">Vale Passeio</h3>
-          <p class="voucher-desc">Toque para resgatar</p>
-          <div class="voucher-extra">
-            <p class="voucher-desc">Um passeio especial para criarmos mais uma memória juntos.</p>
-          </div>
-        </div>
-
-        <!-- VALE 5 -->
-        <div class="voucher-card" onclick="this.classList.toggle('opened')">
-          <span class="voucher-tag">Vale 05</span>
-          <h3 class="voucher-title">Vale Mimo</h3>
-          <p class="voucher-desc">Toque para resgatar</p>
-          <div class="voucher-extra">
-            <p class="voucher-desc">Um mimo surpresa só porque eu amo te ver sorrir.</p>
-          </div>
-        </div>
-
-        <!-- VALE 6 -->
-        <div class="voucher-card" onclick="this.classList.toggle('opened')">
-          <span class="voucher-tag">Vale 06</span>
-          <h3 class="voucher-title">Vale Livre</h3>
-          <p class="voucher-desc">Toque para resgatar</p>
-          <div class="voucher-extra">
-            <p class="voucher-desc">Vale qualquer pedido especial do seu coração.</p>
-          </div>
-        </div>
+    <!-- CARTA -->
+    <article class="letter-box" id="letterBox">
+      <div class="letter-top">
+        <span>Para Maria Luísa</span>
+        <span>Eternamente</span>
       </div>
 
-      <!-- Mini Joguinho da Memória -->
-      <div class="game-box">
-        <h3 class="game-title">Mini Joguinho: Encontre os Pares</h3>
-        <p class="game-status" id="gameStatus">Encontre todos os 4 pares para revelar uma surpresa</p>
-        <div class="game-board" id="gameBoard"></div>
-        <button class="action-btn" onclick="startGame()">Reiniciar joguinho</button>
+      <h1 class="letter-title">Meu maior amor. Eu te amo com todo meu coração.</h1>
+
+      <!-- EDITE O TEXTO DA SUA CARTA AQUI SE QUISER -->
+      <p class="letter-text">
+        Fiz esse pequeno espaço para guardar um pouco da nossa história, dos lugares por onde passamos e de tudo o que eu sinto por você. Cada detalhe aqui foi pensado com calma para te lembrar o quanto você transforma os meus dias.
+      </p>
+
+      <div class="letter-sign">Com todo o meu amor.</div>
+    </article>
+
+    <!-- ABAS DE NAVEGAÇÃO -->
+    <nav class="tabs-bar" aria-label="Momentos do site">
+      <button class="tab-pill active" onclick="switchTab('mapas', this)">Mapas</button>
+      <button class="tab-pill" onclick="switchTab('jardim', this)">Jardim</button>
+      <button class="tab-pill" onclick="switchTab('jogo', this)">Joguinho</button>
+      <button class="tab-pill" onclick="switchTab('presentes', this)">Presentes</button>
+    </nav>
+
+    <!-- ABA 1: MAPAS -->
+    <section class="tab-panel active" id="panel-mapas">
+      <h2 class="panel-title">Nossos Lugares</h2>
+      <p class="panel-subtitle">Toque nos pontos do mapa ou nos cartões abaixo para ler cada lembrança</p>
+
+      <div class="minimal-map-canvas">
+        <svg class="map-svg" viewBox="0 0 600 220" role="img" aria-label="Mapa minimalista dos nossos lugares no Rio de Janeiro">
+          <!-- Linhas minimalistas da baía e ruas -->
+          <path d="M0 175 Q160 155 290 170 T600 140" fill="none" stroke="#529BFC" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6" />
+          <path d="M60 40 L210 95 L340 125 L490 165" fill="none" stroke="#BA3D35" stroke-width="1.5" opacity="0.35" />
+          <path d="M210 95 L265 155 L340 125" fill="none" stroke="#BA3D35" stroke-width="1.5" opacity="0.35" />
+
+          <!-- 1. McDonald's da Central -->
+          <g class="map-pin" onclick="highlightPlace(0)">
+            <circle class="pin-outer" cx="75" cy="52" r="9" fill="#BA3D35" />
+            <circle cx="75" cy="52" r="3.5" fill="#F5E2D7" />
+            <text x="75" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Central</text>
+          </g>
+
+          <!-- 2. Odeon Cinema -->
+          <g class="map-pin" onclick="highlightPlace(4)">
+            <circle class="pin-outer" cx="175" cy="82" r="9" fill="#BA3D35" />
+            <circle cx="175" cy="82" r="3.5" fill="#F5E2D7" />
+            <text x="175" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Odeon</text>
+          </g>
+
+          <!-- 3. Botafogo Praia Shopping -->
+          <g class="map-pin" onclick="highlightPlace(1)">
+            <circle class="pin-outer" cx="275" cy="122" r="9" fill="#BA3D35" />
+            <circle cx="275" cy="122" r="3.5" fill="#F5E2D7" />
+            <text x="275" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Botafogo</text>
+          </g>
+
+          <!-- 4. Shopping Rio Sul -->
+          <g class="map-pin" onclick="highlightPlace(3)">
+            <circle class="pin-outer" cx="350" cy="148" r="9" fill="#BA3D35" />
+            <circle cx="350" cy="148" r="3.5" fill="#F5E2D7" />
+            <text x="350" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Rio Sul</text>
+          </g>
+
+          <!-- 5. UFRJ Praia Vermelha -->
+          <g class="map-pin" onclick="highlightPlace(2)">
+            <circle class="pin-outer" cx="435" cy="128" r="9" fill="#529BFC" />
+            <circle cx="435" cy="128" r="3.5" fill="#F5E2D7" />
+            <text x="435" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Praia Vermelha</text>
+          </g>
+
+          <!-- 6. Motel Vanity Copacabana -->
+          <g class="map-pin" onclick="highlightPlace(5)">
+            <circle class="pin-outer" cx="520" cy="168" r="9" fill="#BA3D35" />
+            <circle cx="520" cy="168" r="3.5" fill="#F5E2D7" />
+            <text x="520" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Copacabana</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="places-list" id="placesList">
+        <div class="place-item" onclick="highlightPlace(0)">
+          <h3 class="place-name">McDonald's da Central</h3>
+          <p class="place-caption">“minha agenda está sempre livre para você”</p>
+        </div>
+
+        <div class="place-item" onclick="highlightPlace(1)">
+          <h3 class="place-name">Botafogo Praia Shopping</h3>
+          <p class="place-caption">“escada shopping”</p>
+        </div>
+
+        <div class="place-item" onclick="highlightPlace(2)">
+          <h3 class="place-name">UFRJ Praia Vermelha</h3>
+          <p class="place-caption">“onde tudo começou”</p>
+        </div>
+
+        <div class="place-item" onclick="highlightPlace(3)">
+          <h3 class="place-name">Shopping Rio Sul</h3>
+          <p class="place-caption">“amo dividir meu dia com você”</p>
+        </div>
+
+        <div class="place-item" onclick="highlightPlace(4)">
+          <h3 class="place-name">Odeon Cinema</h3>
+          <p class="place-caption">“me sinto em um filme com você, e foi assim desde o início”</p>
+        </div>
+
+        <div class="place-item" onclick="highlightPlace(5)">
+          <h3 class="place-name">Motel Vanity Copacabana</h3>
+          <p class="place-caption">“nem preciso dizer o motivo”</p>
+        </div>
       </div>
     </section>
+
+    <!-- ABA 2: JARDIM -->
+    <section class="tab-panel" id="panel-jardim">
+      <h2 class="panel-title">Jardim</h2>
+      <p class="panel-subtitle">Um pequeno gesto que floresce só para você</p>
+
+      <div class="garden-stage">
+        <button class="garden-btn" onclick="bloomLily()">Tocar no jardim</button>
+
+        <div class="lily-reveal" id="lilyReveal">
+          <!-- Ilustração minimalista de um lírio -->
+          <svg class="lily-art" viewBox="0 0 140 140" role="img" aria-label="Lírio">
+            <path d="M70 74 L70 132" stroke="#4D7C56" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M70 108 Q44 98 34 114 Q52 120 70 108 Z" fill="#5E9168" />
+            <path d="M70 100 Q96 90 106 106 Q88 112 70 100 Z" fill="#5E9168" />
+            <!-- Pétalas -->
+            <path d="M70 74 C44 60 30 28 46 14 C60 26 66 48 70 74 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
+            <path d="M70 74 C96 60 110 28 94 14 C80 26 74 48 70 74 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
+            <path d="M70 74 C36 68 18 50 24 34 C42 36 58 54 70 74 Z" fill="#FBF1EB" stroke="#BA3D35" stroke-width="1.6" />
+            <path d="M70 74 C104 68 122 50 116 34 C98 36 82 54 70 74 Z" fill="#FBF1EB" stroke="#BA3D35" stroke-width="1.6" />
+            <path d="M70 74 C54 48 62 18 70 10 C78 18 86 48 70 74 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
+            <!-- Pistilo e estames -->
+            <line x1="70" y1="70" x2="58" y2="42" stroke="#529BFC" stroke-width="1.8" />
+            <circle cx="58" cy="41" r="3" fill="#BA3D35" />
+            <line x1="70" y1="70" x2="82" y2="42" stroke="#529BFC" stroke-width="1.8" />
+            <circle cx="82" cy="41" r="3" fill="#BA3D35" />
+            <line x1="70" y1="70" x2="70" y2="36" stroke="#529BFC" stroke-width="1.8" />
+            <circle cx="70" cy="35" r="3" fill="#BA3D35" />
+          </svg>
+
+          <p class="lily-text">
+            “Lírios porque eu sei que são suas favoritas, e já que em um relacionamento elas significam declaração sincera, quero dizer que meu amor por você é o mais genuíno e sincero do mundo. Te amo Maria Luísa.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: JOGUINHO -->
+    <section class="tab-panel" id="panel-jogo">
+      <h2 class="panel-title">Mini Joguinho</h2>
+      <div class="game-container">
+        <p class="game-info" id="gameInfo">Encontre os 4 pares escondidos</p>
+        <div class="memory-board" id="memoryBoard"></div>
+        <button class="reset-btn" onclick="initMemoryGame()">Recomeçar</button>
+      </div>
+    </section>
+
+    <!-- ABA 4 (ÚLTIMA): PRESENTES -->
+    <section class="tab-panel" id="panel-presentes">
+      <h2 class="panel-title">Vales Presentes</h2>
+      <p class="panel-subtitle">
+        O dinheiro falta, mas a vontade de te encher de presente não. Por isso, aqui estão alguns presentes para você nessa data:
+      </p>
+
+      <div class="vouchers-list">
+        <!-- Vale 1 -->
+        <div class="voucher" onclick="this.classList.toggle('revealed')">
+          <span class="voucher-num">Vale 01</span>
+          <h3 class="voucher-name">Vale Maquiagem</h3>
+          <p class="voucher-hint">Toque para abrir o vale</p>
+          <p class="voucher-detail">Com esse vale você pode comprar diversas maquiagens da Wonder.</p>
+        </div>
+
+        <!-- Vale 2 -->
+        <div class="voucher" onclick="this.classList.toggle('revealed')">
+          <span class="voucher-num">Vale 02</span>
+          <h3 class="voucher-name">Vale Plano Jenny Prioli</h3>
+          <p class="voucher-hint">Toque para abrir o vale</p>
+          <p class="voucher-detail">Com esse vale você tem acesso ilimitado ao plano pago da Jenny.</p>
+        </div>
+
+        <!-- Vale 3 -->
+        <div class="voucher" onclick="this.classList.toggle('revealed')">
+          <span class="voucher-num">Vale 03</span>
+          <h3 class="voucher-name">Vale Beijinho</h3>
+          <p class="voucher-hint">Toque para abrir o vale</p>
+          <p class="voucher-detail">Com esse vale você pode ganhar infinitos beijos meus.</p>
+        </div>
+
+        <!-- Vale 4 -->
+        <div class="voucher" onclick="this.classList.toggle('revealed')">
+          <span class="voucher-num">Vale 04</span>
+          <h3 class="voucher-name">Vale Foucault</h3>
+          <p class="voucher-hint">Toque para abrir o vale</p>
+          <p class="voucher-detail">Com esse vale você consegue ressuscitar essa pessoa tão especial.</p>
+        </div>
+
+        <!-- Vale 5 -->
+        <div class="voucher" onclick="this.classList.toggle('revealed')">
+          <span class="voucher-num">Vale 05</span>
+          <h3 class="voucher-name">Vale Macarrão</h3>
+          <p class="voucher-hint">Toque para abrir o vale</p>
+          <p class="voucher-detail">Com esse vale você consegue com que sua namorada faça uma quantidade enorme de macarrão.</p>
+        </div>
+      </div>
+
+      <!-- Aviso antes do último vale -->
+      <div class="final-prelude">
+        <p>“Não posso te dar muitas coisas, mas uma posso te dar: abra o último vale e depois olhe pra mim.”</p>
+      </div>
+
+      <!-- Vale 6: Vale Namoro -->
+      <div class="final-voucher" onclick="this.classList.toggle('revealed')">
+        <span class="voucher-num">Vale 06 &bull; O Último Presente</span>
+        <h3 class="voucher-name">Vale Namoro</h3>
+        <p class="voucher-hint">Toque para abrir</p>
+        <p class="voucher-detail">Você aceita namorar comigo novamente?</p>
+      </div>
+    </section>
+
   </div>
 
   <script>
     function toggleLetter() {
-      const panel = document.getElementById('letterPanel');
-      panel.classList.toggle('open');
-      if (panel.classList.contains('open')) {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const box = document.getElementById('letterBox');
+      box.classList.toggle('open');
+      if (box.classList.contains('open')) {
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
 
-    function openTab(tabName, btnElement) {
-      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    function switchTab(tabId, button) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      document.querySelectorAll('.tab-pill').forEach(pill => pill.classList.remove('active'));
 
-      const target = document.getElementById('tab-' + tabName);
-      if (target) {
-        target.classList.add('active');
-        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const selectedPanel = document.getElementById('panel-' + tabId);
+      if (selectedPanel) {
+        selectedPanel.classList.add('active');
       }
-      if (btnElement) {
-        btnElement.classList.add('active');
+      if (button) {
+        button.classList.add('active');
       }
     }
 
-    // Mini joguinho de memória (8 cartas = 4 pares)
-    const symbols = ['♥', '✿', '♪', '★'];
-    let cards = [];
-    let flipped = [];
-    let matchedCount = 0;
-    let lockBoard = false;
+    function highlightPlace(index) {
+      const items = document.querySelectorAll('.place-item');
+      items.forEach((item, idx) => {
+        item.classList.toggle('selected', idx === index);
+      });
+      if (items[index]) {
+        items[index].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
 
-    function startGame() {
-      const board = document.getElementById('gameBoard');
-      const status = document.getElementById('gameStatus');
+    function bloomLily() {
+      const lily = document.getElementById('lilyReveal');
+      lily.classList.add('bloomed');
+      lily.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Mini jogo da memória
+    const icons = ['♥', '✿', '♪', '✦'];
+    let deck = [];
+    let openTiles = [];
+    let pairsFound = 0;
+    let busy = false;
+
+    function initMemoryGame() {
+      const board = document.getElementById('memoryBoard');
+      const info = document.getElementById('gameInfo');
       board.innerHTML = '';
-      matchedCount = 0;
-      flipped = [];
-      lockBoard = false;
-      status.textContent = 'Encontre todos os 4 pares para revelar uma surpresa';
+      openTiles = [];
+      pairsFound = 0;
+      busy = false;
+      info.textContent = 'Encontre os 4 pares escondidos';
 
-      cards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+      deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
 
-      cards.forEach((sym, index) => {
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        tile.className = 'game-tile';
-        tile.dataset.symbol = sym;
-        tile.dataset.index = index;
-        tile.textContent = '?';
-        tile.onclick = () => flipTile(tile);
-        board.appendChild(tile);
+      deck.forEach(symbol => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile';
+        btn.dataset.symbol = symbol;
+        btn.textContent = '·';
+        btn.onclick = () => handleTileClick(btn);
+        board.appendChild(btn);
       });
     }
 
-    function flipTile(tile) {
-      if (lockBoard) return;
-      if (tile.classList.contains('revealed') || tile.classList.contains('matched')) return;
+    function handleTileClick(tile) {
+      if (busy || tile.classList.contains('open') || tile.classList.contains('done')) return;
 
-      tile.classList.add('revealed');
+      tile.classList.add('open');
       tile.textContent = tile.dataset.symbol;
-      flipped.push(tile);
+      openTiles.push(tile);
 
-      if (flipped.length === 2) {
-        lockBoard = true;
-        const [first, second] = flipped;
-        if (first.dataset.symbol === second.dataset.symbol) {
-          first.classList.add('matched');
-          second.classList.add('matched');
-          matchedCount += 1;
-          flipped = [];
-          lockBoard = false;
+      if (openTiles.length === 2) {
+        busy = true;
+        const [a, b] = openTiles;
+        if (a.dataset.symbol === b.dataset.symbol) {
+          a.classList.add('done');
+          b.classList.add('done');
+          pairsFound += 1;
+          openTiles = [];
+          busy = false;
 
-          if (matchedCount === symbols.length) {
-            document.getElementById('gameStatus').textContent =
-              'Parabéns! Você completou o jogo — eu te amo com todo meu coração!';
+          if (pairsFound === icons.length) {
+            document.getElementById('gameInfo').textContent =
+              'Você encontrou todos! Agora pode ir para a aba Presentes.';
           }
         } else {
           setTimeout(() => {
-            first.classList.remove('revealed');
-            second.classList.remove('revealed');
-            first.textContent = '?';
-            second.textContent = '?';
-            flipped = [];
-            lockBoard = false;
+            a.classList.remove('open');
+            b.classList.remove('open');
+            a.textContent = '·';
+            b.textContent = '·';
+            openTiles = [];
+            busy = false;
           }, 650);
         }
       }
     }
 
-    startGame();
+    initMemoryGame();
   </script>
 </body>
 </html>
