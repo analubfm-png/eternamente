@@ -4,1366 +4,504 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>eternamente — feliz três anos, maria luísa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --red-bg: #BA3D35;
-      --red-deep: #8C2822;
-      --cream: #F5E2D7;
-      --cream-paper: #FBF2EC;
-      --blue-dark: #1447A8;
-      --blue-deeper: #0E3278;
-      --ink: #29100E;
-      --ink-soft: #5E302C;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      background-color: var(--red-bg);
-      color: var(--cream);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 300;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      overflow-x: hidden;
-      position: relative;
+      margin: 0;
+      padding: 0 0 40px 0;
+      background-color: #BA3D35;
+      color: #F5E2D7;
+      font-family: "Times New Roman", Times, Georgia, serif;
       text-transform: lowercase;
+      border-left: 10px dashed #1447A8;
+      border-right: 10px dashed #1447A8;
+      min-height: 100vh;
     }
 
-    /* Detalhes decorativos nas laterais */
-    .side-craft {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 44px;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.78;
-    }
-
-    .side-craft.left {
-      left: 6px;
-    }
-
-    .side-craft.right {
-      right: 6px;
-      transform: scaleX(-1);
-    }
-
-    @media (max-width: 820px) {
-      .side-craft {
-        width: 22px;
-        opacity: 0.5;
-      }
-    }
-
-    /* Faixa rodando no topo */
-    .marquee-banner {
-      width: 100%;
-      background: var(--cream);
-      color: var(--blue-deeper);
-      border-bottom: 2px dashed var(--blue-dark);
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 0.55rem 0;
-      position: relative;
-      z-index: 5;
-    }
-
-    .marquee-track {
-      display: inline-flex;
-      animation: marqueeScroll 18s linear infinite;
-    }
-
-    .marquee-item {
-      font-family: 'Times New Roman', Times, serif;
+    .faixa {
+      background-color: #F5E2D7;
+      color: #1447A8;
+      padding: 8px 0;
+      border-bottom: 2px dashed #1447A8;
       font-style: italic;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
-      padding: 0 2rem;
+      font-size: 18px;
     }
 
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .page-shell {
-      width: 100%;
-      max-width: 720px;
-      padding: 1.5rem 1.25rem 2.5rem;
-      position: relative;
-      z-index: 2;
-      flex: 1;
-    }
-
-    /* Abas sempre no topo */
-    .top-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.55rem;
-      margin-bottom: 2rem;
-    }
-
-    .tab-btn {
-      background: var(--cream);
-      color: var(--ink);
-      border: 1.5px dashed var(--blue-dark);
-      padding: 0.55rem 1.15rem;
-      border-radius: 6px 12px 8px 14px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 2px 3px 0 rgba(20, 71, 168, 0.35);
-    }
-
-    .tab-btn:hover {
-      transform: translateY(-2px) rotate(-0.8deg);
-      border-style: solid;
-    }
-
-    .tab-btn.active {
-      background: var(--blue-dark);
-      color: #FFFFFF;
-      border-style: solid;
-      border-color: var(--cream);
-      box-shadow: 2px 3px 0 var(--red-deep);
-    }
-
-    .section-view {
-      display: none;
-      animation: fadeCraft 0.35s ease;
-    }
-
-    .section-view.active {
-      display: block;
-    }
-
-    /* Página inicial: apenas vinil + cartinha */
-    .vinyl-card {
-      display: flex;
-      align-items: center;
-      gap: 1.4rem;
-      background: var(--cream);
-      color: var(--ink);
-      padding: 1.35rem 1.5rem;
-      border-radius: 10px 18px 12px 16px;
-      border: 2px dashed var(--blue-dark);
-      outline: 5px solid var(--cream);
-      box-shadow: 0 12px 28px rgba(36, 12, 10, 0.25);
-      margin-bottom: 2.25rem;
-      position: relative;
-    }
-
-    .tape-strip {
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-1.5deg);
-      width: 84px;
-      height: 20px;
-      background: rgba(20, 71, 168, 0.28);
-      border-left: 1px dashed rgba(20, 71, 168, 0.65);
-      border-right: 1px dashed rgba(20, 71, 168, 0.65);
-    }
-
-    .vinyl-rotor {
-      width: 96px;
-      height: 96px;
-      min-width: 96px;
-      border-radius: 50%;
-      background: repeating-radial-gradient(
-        circle at center,
-        #161616 0px,
-        #161616 3px,
-        #262626 4px,
-        #121212 6px
-      );
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
-      animation: spinDisc 11s linear infinite;
-    }
-
-    .vinyl-center {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--blue-dark);
-      border: 2px solid var(--cream);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .vinyl-pinhole {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--cream);
-    }
-
-    @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .vinyl-player-col {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .vinyl-tag {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--blue-deeper);
-      font-weight: 500;
-      margin-bottom: 0.45rem;
-    }
-
-    .letter-cta-wrap {
-      text-align: center;
-      margin-bottom: 1.75rem;
-    }
-
-    .letter-open-btn {
-      background: var(--cream);
-      color: var(--blue-deeper);
-      border: 2px dashed var(--blue-dark);
-      padding: 0.85rem 1.65rem;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .letter-open-btn:hover {
-      background: var(--blue-dark);
-      color: #FFFFFF;
-      border-style: solid;
-    }
-
-    .letter-sheet {
-      display: none;
-      background: var(--cream-paper);
-      color: var(--ink);
-      padding: 2.2rem 1.9rem;
-      border-radius: 8px 16px 10px 14px;
-      border: 2px dashed var(--blue-dark);
-      outline: 6px solid var(--cream);
-      box-shadow: 0 14px 32px rgba(36, 12, 10, 0.25);
-      animation: fadeCraft 0.35s ease;
-    }
-
-    .letter-sheet.open {
-      display: block;
-    }
-
-    .letter-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
-      color: var(--blue-deeper);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.3rem;
-      border-bottom: 1px dashed var(--blue-dark);
-    }
-
-    .letter-headline {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.8rem;
-      color: var(--red-bg);
-      text-align: center;
-      margin-bottom: 1.2rem;
-      line-height: 1.25;
-    }
-
-    .letter-paragraph {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.12rem;
-      line-height: 1.78;
-      text-align: justify;
-      margin-bottom: 1.4rem;
-    }
-
-    .letter-closing {
-      font-family: 'Times New Roman', Times, serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--blue-deeper);
-      text-align: right;
-    }
-
-    .craft-panel {
-      background: var(--cream);
-      color: var(--ink);
-      padding: 2.1rem 1.7rem;
-      border-radius: 10px 18px 12px 16px;
-      border: 2px dashed var(--blue-dark);
-      outline: 5px solid var(--cream);
-      box-shadow: 0 14px 32px rgba(36, 12, 10, 0.24);
-      position: relative;
-    }
-
-    .craft-title {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 2rem;
-      color: var(--red-bg);
-      text-align: center;
-      margin-bottom: 0.35rem;
-    }
-
-    .craft-sub {
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--ink-soft);
-      max-width: 540px;
-      margin: 0 auto 1.5rem;
-    }
-
-    /* Convite de trem + controles interativos */
-    .train-invite-box {
-      background: var(--cream-paper);
-      border: 1.5px dashed var(--blue-dark);
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-      margin-bottom: 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .train-invite-text {
-      font-family: 'Times New Roman', Times, serif;
-      font-style: italic;
-      font-size: 1.12rem;
-      color: var(--blue-deeper);
-    }
-
-    .train-controls {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .train-step-btn {
-      background: var(--blue-dark);
-      color: #FFFFFF;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .train-step-btn:hover {
-      background: var(--blue-deeper);
-      transform: translateY(-1px);
-    }
-
-    .train-reset-btn {
-      background: transparent;
-      color: var(--red-bg);
-      border: 1px dashed var(--red-bg);
-      padding: 0.45rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      cursor: pointer;
-    }
-
-    .interactive-map-box {
-      background: var(--cream-paper);
-      border: 1.5px dashed var(--blue-dark);
-      border-radius: 12px;
-      padding: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .map-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .map-node {
-      cursor: pointer;
-    }
-
-    .pulse-ring {
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .map-node.active .pulse-ring {
-      opacity: 0.75;
-      animation: pinPulse 1.5s ease-out infinite;
-    }
-
-    @keyframes pinPulse {
-      0% { transform: scale(1); opacity: 0.75; }
-      100% { transform: scale(2.2); opacity: 0; }
-    }
-
-    .map-node.visited .node-core {
-      fill: var(--blue-dark);
-    }
-
-    .map-node.active .node-core {
-      fill: var(--blue-deeper);
-    }
-
-    #trainIconGroup {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Legenda só aparece ao clicar em algum lugar */
-    .active-place-banner {
-      display: none;
-      background: #FFFFFF;
-      border: 1.5px solid var(--blue-dark);
-      border-left: 5px solid var(--blue-dark);
-      border-radius: 10px;
-      padding: 1.1rem 1.25rem;
-      margin-bottom: 1.35rem;
-      animation: fadeCraft 0.3s ease;
-    }
-
-    .active-place-banner.visible {
-      display: block;
-    }
-
-    .active-place-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .active-place-station {
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      color: var(--blue-deeper);
-      font-weight: 500;
-      margin-bottom: 0.2rem;
-    }
-
-    .active-place-title {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.32rem;
-      color: var(--red-bg);
-    }
-
-    .close-caption-btn {
-      background: transparent;
-      border: 1px dashed var(--blue-dark);
-      color: var(--blue-deeper);
-      border-radius: 999px;
-      padding: 0.2rem 0.65rem;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-
-    .close-caption-btn:hover {
-      background: var(--blue-dark);
-      color: #FFFFFF;
-    }
-
-    .active-place-desc {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.15rem;
-      color: var(--ink);
-    }
-
-    /* Grade de lugares descobertos: começa vazia para não dar spoiler */
-    .discovered-places-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 0.8rem;
-    }
-
-    .discovered-card {
-      background: var(--cream-paper);
-      border: 1.5px dashed var(--blue-dark);
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
-      cursor: pointer;
-      animation: fadeCraft 0.3s ease;
-    }
-
-    .discovered-card:hover {
-      border-style: solid;
-      background: #FFFFFF;
-    }
-
-    .discovered-card-name {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.12rem;
-      color: var(--red-bg);
-      margin-bottom: 0.2rem;
-    }
-
-    .discovered-card-caption {
-      font-size: 0.86rem;
-      color: var(--ink);
-    }
-
-    /* Jardim */
-    .garden-center {
-      text-align: center;
-    }
-
-    .touch-garden-btn {
-      background: var(--blue-dark);
-      color: #FFFFFF;
-      border: 2px dashed var(--cream);
-      padding: 0.85rem 1.7rem;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .touch-garden-btn:hover {
-      background: var(--blue-deeper);
-      transform: translateY(-2px);
-    }
-
-    .lily-card-rise {
-      display: none;
-      margin-top: 2rem;
-      background: var(--cream-paper);
-      border: 2px dashed var(--blue-dark);
-      border-radius: 12px;
-      padding: 1.8rem 1.4rem;
-      animation: riseUpLily 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .lily-card-rise.visible {
-      display: block;
-    }
-
-    @keyframes riseUpLily {
-      from {
-        opacity: 0;
-        transform: translateY(36px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .lily-svg {
-      width: 145px;
-      height: 145px;
-      margin: 0 auto 1.1rem;
-      display: block;
-    }
-
-    .lily-declaration {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.22rem;
-      line-height: 1.72;
-      color: var(--ink);
-      max-width: 530px;
+    .container {
+      max-width: 680px;
       margin: 0 auto;
+      padding: 18px 14px;
     }
 
-    /* Joguinho */
-    .game-wrap {
+    .abas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .aba-btn {
+      background-color: #F5E2D7;
+      color: #29100E;
+      border: 2px dashed #1447A8;
+      padding: 8px 14px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .aba-btn.ativa {
+      background-color: #1447A8;
+      color: #FFFFFF;
+      border-style: solid;
+    }
+
+    .secao {
+      display: none;
+    }
+
+    .secao.ativa {
+      display: block;
+    }
+
+    .caixa {
+      background-color: #F5E2D7;
+      color: #29100E;
+      border: 2px dashed #1447A8;
+      outline: 5px solid #F5E2D7;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .vinil-linha {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .disco {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background-color: #181818;
+      border: 3px solid #1447A8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .miolo-disco {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #F5E2D7;
+      border: 2px solid #1447A8;
+    }
+
+    .botao-carta {
+      display: block;
+      margin: 20px auto;
+      background-color: #F5E2D7;
+      color: #1447A8;
+      border: 2px dashed #1447A8;
+      padding: 12px 20px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #carta {
+      display: none;
+    }
+
+    #carta.aberta {
+      display: block;
+    }
+
+    .estacao-btn {
+      background-color: #F5E2D7;
+      color: #29100E;
+      border: 2px dashed #1447A8;
+      padding: 8px 12px;
+      margin: 4px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .estacao-btn.selecionada {
+      background-color: #1447A8;
+      color: #FFFFFF;
+      border-style: solid;
+    }
+
+    #legenda-mapa {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      background-color: #FFFFFF;
+      border: 2px solid #1447A8;
+      color: #29100E;
+    }
+
+    #flor-jardim {
+      display: none;
+      margin-top: 16px;
       text-align: center;
     }
 
-    .game-status-text {
-      font-size: 0.9rem;
-      color: var(--blue-deeper);
-      margin-bottom: 1.25rem;
-    }
-
-    .game-grid {
+    .grade-jogo {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      max-width: 400px;
-      margin: 0 auto 1.4rem;
+      gap: 8px;
+      max-width: 360px;
+      margin: 14px auto;
     }
 
-    .char-tile {
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      border: 2px dashed var(--blue-dark);
-      background: var(--cream-paper);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .char-tile:hover {
-      transform: translateY(-2px);
-    }
-
-    .char-tile.flipped,
-    .char-tile.matched {
-      border-style: solid;
-      background: #FFFFFF;
-      border-color: var(--blue-dark);
-      box-shadow: 0 4px 12px rgba(20, 71, 168, 0.2);
-    }
-
-    .tile-back-mark {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.3rem;
-      color: var(--red-bg);
-    }
-
-    .restart-game-btn {
-      background: transparent;
-      color: var(--blue-deeper);
-      border: 1.5px dashed var(--blue-dark);
-      padding: 0.6rem 1.3rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      letter-spacing: 0.12em;
+    .carta-jogo {
+      height: 76px;
+      background-color: #F5E2D7;
+      color: #BA3D35;
+      border: 2px dashed #1447A8;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16px;
       cursor: pointer;
     }
 
-    .restart-game-btn:hover {
-      background: var(--blue-dark);
+    .carta-jogo.virada,
+    .carta-jogo.certa {
+      background-color: #1447A8;
       color: #FFFFFF;
       border-style: solid;
     }
 
-    /* Presentes */
-    .vouchers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 0.95rem;
-      margin-bottom: 2rem;
-    }
-
-    .gift-voucher {
-      background: var(--cream-paper);
-      border: 2px dashed var(--blue-dark);
-      border-radius: 12px;
-      padding: 1.2rem;
+    .vale {
+      background-color: #F5E2D7;
+      color: #29100E;
+      border: 2px dashed #1447A8;
+      padding: 12px;
+      margin-bottom: 12px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .gift-voucher:hover {
-      border-style: solid;
-      transform: translateY(-2px);
-    }
-
-    .voucher-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      color: var(--blue-deeper);
-      font-weight: 500;
-      display: block;
-      margin-bottom: 0.3rem;
-    }
-
-    .voucher-heading {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.32rem;
-      color: var(--red-bg);
-      margin-bottom: 0.25rem;
-    }
-
-    .voucher-tap {
-      font-size: 0.8rem;
-      color: var(--ink-soft);
-    }
-
-    .voucher-content {
+    .vale-texto {
       display: none;
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px dashed var(--blue-dark);
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.05rem;
-      color: var(--ink);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #1447A8;
     }
 
-    .gift-voucher.open .voucher-content {
+    .vale.aberto .vale-texto {
       display: block;
-      animation: fadeCraft 0.3s ease;
     }
 
-    .gift-voucher.open .voucher-tap {
-      display: none;
-    }
-
-    .prelude-note {
+    .vale-namoro {
+      background-color: #FFFFFF;
+      color: #29100E;
+      border: 2px solid #1447A8;
+      padding: 16px;
+      margin-top: 14px;
       text-align: center;
-      padding: 1.35rem 1rem;
-      margin: 1.25rem 0 1.35rem;
-      border-top: 1.5px dashed var(--blue-dark);
-      border-bottom: 1.5px dashed var(--blue-dark);
+      cursor: pointer;
     }
 
-    .prelude-note p {
-      font-family: 'Times New Roman', Times, serif;
+    .vale-namoro.aberto {
+      background-color: #1447A8;
+      color: #FFFFFF;
+    }
+
+    .rodape {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px dashed #F5E2D7;
       font-style: italic;
-      font-size: 1.18rem;
-      color: var(--ink);
-      max-width: 500px;
-      margin: 0 auto;
-    }
-
-    .namoro-voucher {
-      background: #FFFFFF;
-      border: 2px solid var(--blue-dark);
-      border-radius: 14px;
-      padding: 1.5rem;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(20, 71, 168, 0.22);
-      transition: transform 0.2s ease;
-    }
-
-    .namoro-voucher:hover {
-      transform: translateY(-2px);
-    }
-
-    .namoro-voucher .voucher-heading {
-      font-size: 1.55rem;
-    }
-
-    .namoro-question {
-      display: none;
-      margin-top: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1px dashed var(--blue-dark);
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.35rem;
-      line-height: 1.55;
-      color: var(--ink);
-    }
-
-    .namoro-voucher.open {
-      background: var(--blue-dark);
-      color: #FFFFFF;
-    }
-
-    .namoro-voucher.open .voucher-label,
-    .namoro-voucher.open .voucher-heading {
-      color: #FFFFFF;
-    }
-
-    .namoro-voucher.open .voucher-tap {
-      display: none;
-    }
-
-    .namoro-voucher.open .namoro-question {
-      display: block;
-      color: #FFFFFF;
-      border-top-color: rgba(255, 255, 255, 0.45);
-      animation: fadeCraft 0.3s ease;
-    }
-
-    .craft-footer {
-      width: 100%;
-      text-align: center;
-      padding: 1.25rem 1rem 2rem;
-      font-family: 'Times New Roman', Times, serif;
-      font-style: italic;
-      font-size: 1rem;
-      letter-spacing: 0.06em;
-      color: var(--cream);
-      border-top: 1px dashed rgba(245, 226, 215, 0.45);
-      position: relative;
-      z-index: 2;
-    }
-
-    @keyframes fadeCraft {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 540px) {
-      .vinyl-card {
-        flex-direction: column;
-        text-align: center;
-      }
-      .letter-sheet,
-      .craft-panel {
-        padding: 1.6rem 1.15rem;
-      }
+      font-size: 16px;
     }
   </style>
 </head>
 <body>
 
-  <svg class="side-craft left" viewBox="0 0 44 800" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M22 0 Q8 120 26 240 T18 480 T28 800" fill="none" stroke="#F5E2D7" stroke-width="1.6" stroke-dasharray="6 5" />
-    <path d="M12 80 L20 88 M20 80 L12 88" stroke="#1447A8" stroke-width="2" />
-    <path d="M26 260 L34 268 M34 260 L26 268" stroke="#F5E2D7" stroke-width="2" />
-    <path d="M10 500 L18 508 M18 500 L10 508" stroke="#1447A8" stroke-width="2" />
-    <path d="M24 690 L32 698 M32 690 L24 698" stroke="#F5E2D7" stroke-width="2" />
-  </svg>
-
-  <svg class="side-craft right" viewBox="0 0 44 800" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M22 0 Q8 120 26 240 T18 480 T28 800" fill="none" stroke="#F5E2D7" stroke-width="1.6" stroke-dasharray="6 5" />
-    <path d="M12 80 L20 88 M20 80 L12 88" stroke="#1447A8" stroke-width="2" />
-    <path d="M26 260 L34 268 M34 260 L26 268" stroke="#F5E2D7" stroke-width="2" />
-    <path d="M10 500 L18 508 M18 500 L10 508" stroke="#1447A8" stroke-width="2" />
-    <path d="M24 690 L32 698 M32 690 L24 698" stroke="#F5E2D7" stroke-width="2" />
-  </svg>
-
-  <div class="marquee-banner" aria-label="feliz três anos, maria luísa">
-    <div class="marquee-track">
-      <span class="marquee-item">feliz três anos, maria luísa</span>
-      <span class="marquee-item">✦</span>
-      <span class="marquee-item">feliz três anos, maria luísa</span>
-      <span class="marquee-item">✦</span>
-      <span class="marquee-item">feliz três anos, maria luísa</span>
-      <span class="marquee-item">✦</span>
-      <span class="marquee-item">feliz três anos, maria luísa</span>
-      <span class="marquee-item">✦</span>
-    </div>
+  <div class="faixa">
+    <marquee behavior="scroll" direction="left" scrollamount="4">
+      feliz três anos, maria luísa &nbsp;&nbsp;&nbsp; ✦ &nbsp;&nbsp;&nbsp; feliz três anos, maria luísa &nbsp;&nbsp;&nbsp; ✦ &nbsp;&nbsp;&nbsp; feliz três anos, maria luísa
+    </marquee>
   </div>
 
-  <div class="page-shell">
+  <div class="container">
 
-    <nav class="top-tabs" aria-label="navegação do site">
-      <button type="button" class="tab-btn active" onclick="showTab('inicio', this)">início</button>
-      <button type="button" class="tab-btn" onclick="showTab('mapas', this)">mapas</button>
-      <button type="button" class="tab-btn" onclick="showTab('jardim', this)">jardim</button>
-      <button type="button" class="tab-btn" onclick="showTab('joguinho', this)">joguinho</button>
-      <button type="button" class="tab-btn" onclick="showTab('presentes', this)">presentes</button>
-    </nav>
+    <div class="abas">
+      <button type="button" class="aba-btn ativa" onclick="irAba('inicio', this)">início</button>
+      <button type="button" class="aba-btn" onclick="irAba('mapas', this)">mapas</button>
+      <button type="button" class="aba-btn" onclick="irAba('jardim', this)">jardim</button>
+      <button type="button" class="aba-btn" onclick="irAba('joguinho', this)">joguinho</button>
+      <button type="button" class="aba-btn" onclick="irAba('presentes', this)">presentes</button>
+    </div>
 
-    <section class="section-view active" id="view-inicio">
-      <div class="vinyl-card">
-        <div class="tape-strip" aria-hidden="true"></div>
-        <div class="vinyl-rotor" aria-hidden="true">
-          <div class="vinyl-center">
-            <div class="vinyl-pinhole"></div>
+    <!-- INÍCIO -->
+    <div id="aba-inicio" class="secao ativa">
+      <div class="caixa">
+        <div class="vinil-linha">
+          <div class="disco">
+            <div class="miolo-disco"></div>
+          </div>
+          <div style="flex: 1; min-width: 220px;">
+            <p style="margin: 0 0 8px 0; color: #1447A8;">vinil — eternamente (gal costa)</p>
+            <iframe
+              style="border-radius:10px"
+              src="https://open.spotify.com/embed/track/1ngbz6irbfEmpsYcZhzX6L?utm_source=generator"
+              width="100%"
+              height="80"
+              frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy">
+            </iframe>
           </div>
         </div>
-        <div class="vinyl-player-col">
-          <p class="vinyl-tag">vinil &bull; eternamente — gal costa</p>
-          <iframe
-            style="border-radius:10px"
-            src="https://open.spotify.com/embed/track/1ngbz6irbfEmpsYcZhzX6L?utm_source=generator"
-            width="100%"
-            height="80"
-            frameborder="0"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-          </iframe>
-        </div>
       </div>
 
-      <div class="letter-cta-wrap">
-        <button type="button" class="letter-open-btn" onclick="toggleLetterSheet()">
-          abra a cartinha para uma surpresa
-        </button>
-      </div>
+      <button type="button" class="botao-carta" onclick="abrirCarta()">
+        abra a cartinha para uma surpresa
+      </button>
 
-      <article class="letter-sheet" id="letterSheet">
-        <div class="letter-meta">
-          <span>para maria luísa</span>
-          <span>três anos</span>
-        </div>
-        <h1 class="letter-headline">meu maior amor. eu te amo com todo meu coração.</h1>
-        <p class="letter-paragraph">
+      <div id="carta" class="caixa">
+        <h1 style="margin-top: 0; color: #BA3D35; font-size: 26px;">meu maior amor. eu te amo com todo meu coração.</h1>
+        <p style="line-height: 1.7; font-size: 18px;">
           fiz esse pequeno espaço para guardar um pouco da nossa história, dos lugares por onde passamos e de tudo o que eu sinto por você. cada detalhe foi pensado para te lembrar o quanto você transforma meus dias.
         </p>
-        <div class="letter-closing">com todo o meu amor.</div>
-      </article>
-    </section>
-
-    <section class="section-view" id="view-mapas">
-      <div class="craft-panel">
-        <h2 class="craft-title">mapas</h2>
-        <p class="craft-sub">aceita esse rolê de trem comigo? primeira estação: mcdonald's da central</p>
-
-        <div class="train-invite-box">
-          <p class="train-invite-text" id="trainStatusLabel">aceita esse rolê de trem comigo? clique no mapa ou embarque na próxima estação</p>
-          <div class="train-controls">
-            <button type="button" class="train-step-btn" onclick="nextTrainStation()">próxima estação</button>
-            <button type="button" class="train-reset-btn" onclick="resetTrainMap()">reiniciar trem</button>
-          </div>
-        </div>
-
-        <div class="interactive-map-box">
-          <svg class="map-svg" id="placesMapSvg" viewBox="0 0 600 230" role="img" aria-label="mapa de trem interativo">
-            <!-- Trilho do trem pontilhado -->
-            <path d="M75 60 L175 88 L275 128 L350 156 L435 130 L520 174" fill="none" stroke="rgba(20, 71, 168, 0.25)" stroke-width="2.5" stroke-dasharray="6 5" />
-            <!-- Trecho percorrido pelo trem -->
-            <polyline id="trainTraveledLine" points="" fill="none" stroke="#1447A8" stroke-width="3" stroke-linecap="round" />
-
-            <!-- Estação 1: McDonald's da Central -->
-            <g class="map-node" id="node-0" onclick="selectStation(0)">
-              <circle class="pulse-ring" cx="75" cy="60" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
-              <circle class="node-core" cx="75" cy="60" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="75" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#29100E">estação 1</text>
-            </g>
-
-            <!-- Estação 2: Odeon Cinema -->
-            <g class="map-node" id="node-1" onclick="selectStation(1)">
-              <circle class="pulse-ring" cx="175" cy="88" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
-              <circle class="node-core" cx="175" cy="88" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="175" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#29100E">estação 2</text>
-            </g>
-
-            <!-- Estação 3: Botafogo Praia Shopping -->
-            <g class="map-node" id="node-2" onclick="selectStation(2)">
-              <circle class="pulse-ring" cx="275" cy="128" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
-              <circle class="node-core" cx="275" cy="128" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="275" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#29100E">estação 3</text>
-            </g>
-
-            <!-- Estação 4: Shopping Rio Sul -->
-            <g class="map-node" id="node-3" onclick="selectStation(3)">
-              <circle class="pulse-ring" cx="350" cy="156" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
-              <circle class="node-core" cx="350" cy="156" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="350" y="182" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#29100E">estação 4</text>
-            </g>
-
-            <!-- Estação 5: UFRJ Praia Vermelha -->
-            <g class="map-node" id="node-4" onclick="selectStation(4)">
-              <circle class="pulse-ring" cx="435" cy="130" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
-              <circle class="node-core" cx="435" cy="130" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="435" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#29100E">estação 5</text>
-            </g>
-
-            <!-- Estação 6: Motel Vanity Copacabana -->
-            <g class="map-node" id="node-5" onclick="selectStation(5)">
-              <circle class="pulse-ring" cx="520" cy="174" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
-              <circle class="node-core" cx="520" cy="174" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="520" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#29100E">estação 6</text>
-            </g>
-
-            <!-- Ícone minimalista do trem -->
-            <g id="trainIconGroup" transform="translate(75, 60)" aria-hidden="true">
-              <rect x="-13" y="-22" width="26" height="12" rx="4" fill="#1447A8" stroke="#F5E2D7" stroke-width="1.5" />
-              <circle cx="-6" cy="-16" r="2.2" fill="#F5E2D7" />
-              <circle cx="6" cy="-16" r="2.2" fill="#F5E2D7" />
-            </g>
-          </svg>
-        </div>
-
-        <!-- Legenda só aparece ao clicar -->
-        <div class="active-place-banner" id="activePlaceBanner">
-          <div class="active-place-top">
-            <div>
-              <div class="active-place-station" id="activePlaceStation"></div>
-              <div class="active-place-title" id="activePlaceTitle"></div>
-            </div>
-            <button type="button" class="close-caption-btn" onclick="hideActiveBanner()">fechar</button>
-          </div>
-          <div class="active-place-desc" id="activePlaceDesc"></div>
-        </div>
-
-        <!-- Cards só aparecem depois que ela clica nas estações -->
-        <div class="discovered-places-grid" id="discoveredPlacesGrid"></div>
+        <p style="text-align: right; font-style: italic; color: #1447A8;">com todo o meu amor.</p>
       </div>
-    </section>
+    </div>
 
-    <section class="section-view" id="view-jardim">
-      <div class="craft-panel garden-center">
-        <h2 class="craft-title">jardim</h2>
-        <p class="craft-sub">toque no jardim para fazer surgir uma flor</p>
+    <!-- MAPAS -->
+    <div id="aba-mapas" class="secao">
+      <div class="caixa">
+        <h2 style="margin-top: 0; color: #BA3D35;">mapas — aceita esse rolê de trem comigo?</h2>
+        <p>primeira estação: mcdonald's da central. toque em uma estação para ver o que ela guarda:</p>
 
-        <button type="button" class="touch-garden-btn" onclick="openLilyGarden()">
-          tocar no jardim
-        </button>
+        <div style="text-align: center; margin: 14px 0;">
+          <button type="button" class="estacao-btn" onclick="mostrarEstacao(0, this)">trem: mcdonald's da central</button>
+          <button type="button" class="estacao-btn" onclick="mostrarEstacao(1, this)">trem: botafogo praia shopping</button>
+          <button type="button" class="estacao-btn" onclick="mostrarEstacao(2, this)">trem: ufrj praia vermelha</button>
+          <button type="button" class="estacao-btn" onclick="mostrarEstacao(3, this)">trem: shopping rio sul</button>
+          <button type="button" class="estacao-btn" onclick="mostrarEstacao(4, this)">trem: odeon cinema</button>
+          <button type="button" class="estacao-btn" onclick="mostrarEstacao(5, this)">trem: motel vanity copacabana</button>
+        </div>
 
-        <div class="lily-card-rise" id="lilyCardRise">
-          <svg class="lily-svg" viewBox="0 0 140 140" role="img" aria-label="flor de lírio">
-            <path d="M70 76 L70 132" stroke="#3B6E47" stroke-width="3" stroke-linecap="round" fill="none" />
-            <path d="M70 108 Q44 98 34 114 Q52 120 70 108 Z" fill="#4E875B" />
-            <path d="M70 100 Q96 90 106 106 Q88 112 70 100 Z" fill="#4E875B" />
-            <path d="M70 76 C44 60 30 28 46 14 C60 26 66 48 70 76 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
-            <path d="M70 76 C96 60 110 28 94 14 C80 26 74 48 70 76 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
-            <path d="M70 76 C36 68 18 50 24 34 C42 36 58 54 70 76 Z" fill="#FBF2EC" stroke="#BA3D35" stroke-width="1.6" />
-            <path d="M70 76 C104 68 122 50 116 34 C98 36 82 54 70 76 Z" fill="#FBF2EC" stroke="#BA3D35" stroke-width="1.6" />
-            <path d="M70 76 C54 48 62 18 70 10 C78 18 86 48 70 76 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
-            <line x1="70" y1="72" x2="58" y2="44" stroke="#1447A8" stroke-width="1.8" />
-            <circle cx="58" cy="43" r="3" fill="#BA3D35" />
-            <line x1="70" y1="72" x2="82" y2="44" stroke="#1447A8" stroke-width="1.8" />
-            <circle cx="82" cy="43" r="3" fill="#BA3D35" />
-            <line x1="70" y1="72" x2="70" y2="38" stroke="#1447A8" stroke-width="1.8" />
-            <circle cx="70" cy="37" r="3" fill="#BA3D35" />
+        <button type="button" class="estacao-btn" onclick="proximoTrem()">andar mais uma estação de trem</button>
+
+        <div id="legenda-mapa">
+          <strong id="titulo-estacao" style="color: #BA3D35; display: block; margin-bottom: 4px;"></strong>
+          <span id="texto-estacao"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JARDIM -->
+    <div id="aba-jardim" class="secao">
+      <div class="caixa" style="text-align: center;">
+        <h2 style="margin-top: 0; color: #BA3D35;">jardim</h2>
+        <p>toque no jardim para fazer surgir uma flor</p>
+        <button type="button" class="estacao-btn" onclick="mostrarFlor()">tocar no jardim</button>
+
+        <div id="flor-jardim">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <line x1="60" y1="62" x2="60" y2="115" stroke="#2E6F40" stroke-width="3" />
+            <ellipse cx="45" cy="92" rx="12" ry="6" fill="#3B8C52" />
+            <ellipse cx="75" cy="88" rx="12" ry="6" fill="#3B8C52" />
+            <ellipse cx="60" cy="36" rx="11" ry="22" fill="#FFFFFF" stroke="#BA3D35" stroke-width="2" />
+            <ellipse cx="42" cy="46" rx="11" ry="20" transform="rotate(-35 42 46)" fill="#FFFFFF" stroke="#BA3D35" stroke-width="2" />
+            <ellipse cx="78" cy="46" rx="11" ry="20" transform="rotate(35 78 46)" fill="#FFFFFF" stroke="#BA3D35" stroke-width="2" />
+            <circle cx="60" cy="54" r="6" fill="#1447A8" />
           </svg>
-
-          <p class="lily-declaration">
+          <p style="font-size: 18px; line-height: 1.6;">
             lírios porque eu sei que são suas favoritas, e já que em um relacionamento elas significam declaração sincera, quero dizer que meu amor por você é o mais genuíno e sincero do mundo. te amo, maria luísa.
           </p>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="section-view" id="view-joguinho">
-      <div class="craft-panel game-wrap">
-        <h2 class="craft-title">joguinho</h2>
-        <p class="craft-sub">encontre os pares com as nossas personagens</p>
-
-        <p class="game-status-text" id="gameStatusText">forme os 4 pares para completar</p>
-        <div class="game-grid" id="gameGrid"></div>
-        <button type="button" class="restart-game-btn" onclick="setupMemoryGame()">reiniciar</button>
+    <!-- JOGUINHO -->
+    <div id="aba-joguinho" class="secao">
+      <div class="caixa" style="text-align: center;">
+        <h2 style="margin-top: 0; color: #BA3D35;">joguinho</h2>
+        <p id="status-jogo">encontre os pares das personagens</p>
+        <div id="grade-jogo" class="grade-jogo"></div>
+        <button type="button" class="estacao-btn" onclick="iniciarJogo()">reiniciar jogo</button>
       </div>
-    </section>
+    </div>
 
-    <section class="section-view" id="view-presentes">
-      <div class="craft-panel">
-        <h2 class="craft-title">vales presentes</h2>
-        <p class="craft-sub">
+    <!-- PRESENTES -->
+    <div id="aba-presentes" class="secao">
+      <div class="caixa">
+        <h2 style="margin-top: 0; color: #BA3D35;">vales presentes</h2>
+        <p style="line-height: 1.6;">
           o dinheiro falta, mas a vontade de te encher de presente não. por isso: aqui alguns presentes para você nessa data.
         </p>
 
-        <div class="vouchers-grid">
-          <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">vale 01</span>
-            <h3 class="voucher-heading">vale maquiagem</h3>
-            <p class="voucher-tap">toque para abrir</p>
-            <p class="voucher-content">com esse vale você pode comprar diversas maquiagens da wonder</p>
-          </div>
-
-          <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">vale 02</span>
-            <h3 class="voucher-heading">vale plano jenny prioli</h3>
-            <p class="voucher-tap">toque para abrir</p>
-            <p class="voucher-content">com esse vale você tem acesso ilimitado ao plano pago da jenny</p>
-          </div>
-
-          <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">vale 03</span>
-            <h3 class="voucher-heading">vale beijinho</h3>
-            <p class="voucher-tap">toque para abrir</p>
-            <p class="voucher-content">com esse vale você pode ganhar infinitos beijos meus</p>
-          </div>
-
-          <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">vale 04</span>
-            <h3 class="voucher-heading">vale focault</h3>
-            <p class="voucher-tap">toque para abrir</p>
-            <p class="voucher-content">com esse vale você consegue ressuscitar essa pessoa tão especial</p>
-          </div>
-
-          <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">vale 05</span>
-            <h3 class="voucher-heading">vale macarrão</h3>
-            <p class="voucher-tap">toque para abrir</p>
-            <p class="voucher-content">com esse vale você consegue com que sua namorada faça uma quantidade enorme de macarrão</p>
-          </div>
+        <div class="vale" onclick="this.classList.toggle('aberto')">
+          <strong>vale maquiagem</strong>
+          <div class="vale-texto">com esse vale você pode comprar diversas maquiagens da wonder</div>
         </div>
 
-        <div class="prelude-note">
-          <p>não posso te dar muitas coisas, mas uma posso te dar: abra o último vale e depois olhe pra mim.</p>
+        <div class="vale" onclick="this.classList.toggle('aberto')">
+          <strong>vale plano jenny prioli</strong>
+          <div class="vale-texto">com esse vale você tem acesso ilimitado ao plano pago da jenny</div>
         </div>
 
-        <div class="namoro-voucher" onclick="this.classList.toggle('open')">
-          <span class="voucher-label">vale 06</span>
-          <h3 class="voucher-heading">vale namoro</h3>
-          <p class="voucher-tap">toque para abrir</p>
-          <p class="namoro-question">você quer namorar comigo de novo?</p>
+        <div class="vale" onclick="this.classList.toggle('aberto')">
+          <strong>vale beijinho</strong>
+          <div class="vale-texto">com esse vale você pode ganhar infinitos beijos meus</div>
+        </div>
+
+        <div class="vale" onclick="this.classList.toggle('aberto')">
+          <strong>vale focault</strong>
+          <div class="vale-texto">com esse vale você consegue ressuscitar essa pessoa tão especial</div>
+        </div>
+
+        <div class="vale" onclick="this.classList.toggle('aberto')">
+          <strong>vale macarrão</strong>
+          <div class="vale-texto">com esse vale você consegue com que sua namorada faça uma quantidade enorme de macarrão</div>
+        </div>
+
+        <p style="text-align: center; font-style: italic; margin: 18px 0; font-size: 17px;">
+          não posso te dar muitas coisas, mas uma posso te dar: abra o último vale e depois olhe pra mim.
+        </p>
+
+        <div class="vale-namoro" onclick="this.classList.toggle('aberto')">
+          <strong style="font-size: 20px;">vale namoro</strong>
+          <div class="vale-texto" style="font-size: 20px;">você quer namorar comigo de novo?</div>
         </div>
       </div>
-    </section>
+    </div>
+
+    <div class="rodape">
+      feito com amor por ana luiza
+    </div>
 
   </div>
 
-  <footer class="craft-footer">
-    feito com amor por ana luiza
-  </footer>
-
   <script>
-    function showTab(tabKey, btnEl) {
-      document.querySelectorAll('.section-view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-
-      const targetView = document.getElementById('view-' + tabKey);
-      if (targetView) targetView.classList.add('active');
-      if (btnEl) btnEl.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function irAba(nome, botao) {
+      var secoes = document.getElementsByClassName("secao");
+      for (var i = 0; i < secoes.length; i++) {
+        secoes[i].classList.remove("ativa");
+      }
+      var botoes = document.getElementsByClassName("aba-btn");
+      for (var j = 0; j < botoes.length; j++) {
+        botoes[j].classList.remove("ativa");
+      }
+      document.getElementById("aba-" + nome).classList.add("ativa");
+      if (botao) botao.classList.add("ativa");
     }
 
-    function toggleLetterSheet() {
-      const sheet = document.getElementById('letterSheet');
-      sheet.classList.toggle('open');
-      if (sheet.classList.contains('open')) {
-        sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+    function abrirCarta() {
+      document.getElementById("carta").classList.toggle("aberta");
     }
 
-    const stations = [
-      {
-        stationLabel: "primeira estação",
-        title: "mcdonald's da central",
-        desc: "minha agenda está sempre livre para você",
-        coords: "75,60",
-        x: 75,
-        y: 60
-      },
-      {
-        stationLabel: "segunda estação",
-        title: "odeon cinema",
-        desc: "me sinto em um filme com você, e foi assim desde o início",
-        coords: "175,88",
-        x: 175,
-        y: 88
-      },
-      {
-        stationLabel: "terceira estação",
-        title: "botafogo praia shopping",
-        desc: "escada shopping",
-        coords: "275,128",
-        x: 275,
-        y: 128
-      },
-      {
-        stationLabel: "quarta estação",
-        title: "shopping rio sul",
-        desc: "amo dividir meu dia com você",
-        coords: "350,156",
-        x: 350,
-        y: 156
-      },
-      {
-        stationLabel: "quinta estação",
-        title: "ufrj praia vermelha",
-        desc: "onde tudo começou",
-        coords: "435,130",
-        x: 435,
-        y: 130
-      },
-      {
-        stationLabel: "sexta estação",
-        title: "motel vanity copacabana",
-        desc: "nem preciso dizer o motivo",
-        coords: "520,174",
-        x: 520,
-        y: 174
-      }
+    var estacoes = [
+      { nome: "mcdonald's da central", legenda: "minha agenda está sempre livre para você" },
+      { nome: "botafogo praia shopping", legenda: "escada shopping" },
+      { nome: "ufrj praia vermelha", legenda: "onde tudo começou" },
+      { nome: "shopping rio sul", legenda: "amo dividir meu dia com você" },
+      { nome: "odeon cinema", legenda: "me sinto em um filme com você, e foi assim desde o início" },
+      { nome: "motel vanity copacabana", legenda: "nem preciso dizer o motivo" }
     ];
+    var indiceEstacao = -1;
 
-    let currentStationIndex = -1;
-    const discoveredOrder = [];
-
-    function selectStation(index) {
-      currentStationIndex = index;
-      const st = stations[index];
-      if (!st) return;
-
-      if (!discoveredOrder.includes(index)) {
-        discoveredOrder.push(index);
+    function mostrarEstacao(idx, btn) {
+      indiceEstacao = idx;
+      var btns = document.getElementsByClassName("estacao-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove("selecionada");
       }
+      if (btn) btn.classList.add("selecionada");
 
-      document.querySelectorAll('.map-node').forEach((node, i) => {
-        node.classList.toggle('active', i === index);
-        node.classList.toggle('visited', discoveredOrder.includes(i));
-      });
-
-      const trainGroup = document.getElementById('trainIconGroup');
-      if (trainGroup) {
-        trainGroup.setAttribute('transform', `translate(${st.x}, ${st.y})`);
-      }
-
-      const traveledCoords = stations
-        .slice(0, index + 1)
-        .map(item => item.coords)
-        .join(' ');
-      document.getElementById('trainTraveledLine').setAttribute('points', traveledCoords);
-
-      document.getElementById('trainStatusLabel').textContent =
-        `aceita esse rolê de trem comigo? ${st.stationLabel}: ${st.title}`;
-
-      const banner = document.getElementById('activePlaceBanner');
-      document.getElementById('activePlaceStation').textContent = st.stationLabel;
-      document.getElementById('activePlaceTitle').textContent = st.title;
-      document.getElementById('activePlaceDesc').textContent = st.desc;
-      banner.classList.add('visible');
-
-      renderDiscoveredCards();
+      document.getElementById("titulo-estacao").innerText = estacoes[idx].nome;
+      document.getElementById("texto-estacao").innerText = estacoes[idx].legenda;
+      document.getElementById("legenda-mapa").style.display = "block";
     }
 
-    function nextTrainStation() {
-      const nextIdx = currentStationIndex < stations.length - 1 ? currentStationIndex + 1 : 0;
-      selectStation(nextIdx);
+    function proximoTrem() {
+      indiceEstacao = (indiceEstacao + 1) % estacoes.length;
+      var btns = document.getElementsByClassName("estacao-btn");
+      mostrarEstacao(indiceEstacao, btns[indiceEstacao]);
     }
 
-    function renderDiscoveredCards() {
-      const grid = document.getElementById('discoveredPlacesGrid');
-      grid.innerHTML = '';
-
-      discoveredOrder.forEach(idx => {
-        const st = stations[idx];
-        const card = document.createElement('div');
-        card.className = 'discovered-card';
-        card.onclick = () => selectStation(idx);
-        card.innerHTML = `
-          <div class="discovered-card-name">${st.title}</div>
-          <div class="discovered-card-caption">${st.desc}</div>
-        `;
-        grid.appendChild(card);
-      });
+    function mostrarFlor() {
+      document.getElementById("flor-jardim").style.display = "block";
     }
 
-    function hideActiveBanner() {
-      document.getElementById('activePlaceBanner').classList.remove('visible');
-    }
-
-    function resetTrainMap() {
-      currentStationIndex = -1;
-      discoveredOrder.length = 0;
-      document.querySelectorAll('.map-node').forEach(node => {
-        node.classList.remove('active');
-        node.classList.remove('visited');
-      });
-      document.getElementById('trainIconGroup').setAttribute('transform', 'translate(75, 60)');
-      document.getElementById('trainTraveledLine').setAttribute('points', '');
-      document.getElementById('trainStatusLabel').textContent =
-        'aceita esse rolê de trem comigo? clique no mapa ou embarque na próxima estação';
-      document.getElementById('discoveredPlacesGrid').innerHTML = '';
-      hideActiveBanner();
-    }
-
-    function openLilyGarden() {
-      const lily = document.getElementById('lilyCardRise');
-      lily.classList.add('visible');
-      lily.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    const svgCoquinhosVerdes = `
-      <svg viewBox="0 0 80 80" width="54" height="54" aria-label="personagem cabelo verde com dois coquinhos">
-        <circle cx="24" cy="24" r="11" fill="#236B38" />
-        <circle cx="56" cy="24" r="11" fill="#236B38" />
-        <circle cx="40" cy="44" r="21" fill="#F2D7B6" stroke="#29100E" stroke-width="1.5" />
-        <circle cx="33" cy="41" r="2.8" fill="#29100E" />
-        <circle cx="47" cy="41" r="2.8" fill="#29100E" />
-        <path d="M31 50 Q40 58 49 50" fill="none" stroke="#29100E" stroke-width="2.5" stroke-linecap="round" />
-      </svg>
-    `;
-
-    const svgCabeloVermelho = `
-      <svg viewBox="0 0 80 80" width="54" height="54" aria-label="personagem moreninha de cabelo vermelho">
-        <path d="M18 42 Q20 16 40 16 Q60 16 62 42 L64 62 L54 62 L53 38 L27 38 L26 62 L16 62 Z" fill="#B8292F" />
-        <circle cx="40" cy="44" r="18" fill="#B67A4B" stroke="#29100E" stroke-width="1.5" />
-        <circle cx="34" cy="42" r="2.7" fill="#29100E" />
-        <circle cx="46" cy="42" r="2.7" fill="#29100E" />
-        <path d="M32 50 Q40 57 48 50" fill="none" stroke="#29100E" stroke-width="2.4" stroke-linecap="round" />
-      </svg>
-    `;
-
-    const svgLacoAzul = `
-      <svg viewBox="0 0 80 80" width="52" height="52" aria-label="laço azul bordado">
-        <path d="M40 40 L20 26 L20 54 Z" fill="#1447A8" />
-        <path d="M40 40 L60 26 L60 54 Z" fill="#1447A8" />
-        <circle cx="40" cy="40" r="6" fill="#F5E2D7" stroke="#0E3278" stroke-width="2" />
-      </svg>
-    `;
-
-    const svgFlorBordada = `
-      <svg viewBox="0 0 80 80" width="52" height="52" aria-label="flor bordada">
-        <circle cx="40" cy="24" r="9" fill="#BA3D35" />
-        <circle cx="40" cy="56" r="9" fill="#BA3D35" />
-        <circle cx="24" cy="40" r="9" fill="#BA3D35" />
-        <circle cx="56" cy="40" r="9" fill="#BA3D35" />
-        <circle cx="40" cy="40" r="8" fill="#F5E2D7" stroke="#1447A8" stroke-width="2" />
-      </svg>
-    `;
-
-    const gamePairs = [
-      { id: 'coquinhos', html: svgCoquinhosVerdes },
-      { id: 'ruiva', html: svgCabeloVermelho },
-      { id: 'laco', html: svgLacoAzul },
-      { id: 'flor', html: svgFlorBordada }
+    var personagens = [
+      "coquinhos verdes",
+      "cabelo vermelho",
+      "coquinhos verdes",
+      "cabelo vermelho",
+      "lírio",
+      "lírio",
+      "trem",
+      "trem"
     ];
+    var cartas = [];
+    var viradas = [];
+    var acertos = 0;
+    var travado = false;
 
-    let boardDeck = [];
-    let selectedTiles = [];
-    let completedPairs = 0;
-    let gameLocked = false;
+    function iniciarJogo() {
+      var grade = document.getElementById("grade-jogo");
+      grade.innerHTML = "";
+      viradas = [];
+      acertos = 0;
+      travado = false;
+      document.getElementById("status-jogo").innerText = "encontre os pares das personagens";
 
-    function setupMemoryGame() {
-      const grid = document.getElementById('gameGrid');
-      const status = document.getElementById('gameStatusText');
-      grid.innerHTML = '';
-      selectedTiles = [];
-      completedPairs = 0;
-      gameLocked = false;
-      status.textContent = 'forme os 4 pares para completar';
+      cartas = personagens.slice().sort(function () { return 0.5 - Math.random(); });
 
-      boardDeck = [...gamePairs, ...gamePairs].sort(() => Math.random() - 0.5);
-
-      boardDeck.forEach(item => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'char-tile';
-        btn.dataset.pairId = item.id;
-        btn.innerHTML = `<span class="tile-back-mark">✦</span>`;
-        btn.onclick = () => onTileSelect(btn, item.html);
-        grid.appendChild(btn);
-      });
+      for (var i = 0; i < cartas.length; i++) {
+        (function (valor) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "carta-jogo";
+          b.innerText = "?";
+          b.onclick = function () { virarCarta(b, valor); };
+          grade.appendChild(b);
+        })(cartas[i]);
+      }
     }
 
-    function onTileSelect(tile, svgHtml) {
-      if (gameLocked || tile.classList.contains('flipped') || tile.classList.contains('matched')) return;
+    function virarCarta(b, valor) {
+      if (travado || b.classList.contains("virada") || b.classList.contains("certa")) return;
+      b.classList.add("virada");
+      b.innerText = valor;
+      viradas.push({ btn: b, val: valor });
 
-      tile.classList.add('flipped');
-      tile.innerHTML = svgHtml;
-      selectedTiles.push(tile);
-
-      if (selectedTiles.length === 2) {
-        gameLocked = true;
-        const [first, second] = selectedTiles;
-        if (first.dataset.pairId === second.dataset.pairId) {
-          first.classList.add('matched');
-          second.classList.add('matched');
-          completedPairs += 1;
-          selectedTiles = [];
-          gameLocked = false;
-
-          if (completedPairs === gamePairs.length) {
-            document.getElementById('gameStatusText').textContent = 'você completou todos os pares!';
+      if (viradas.length === 2) {
+        travado = true;
+        if (viradas[0].val === viradas[1].val) {
+          viradas[0].btn.classList.add("certa");
+          viradas[1].btn.classList.add("certa");
+          acertos++;
+          viradas = [];
+          travado = false;
+          if (acertos === 4) {
+            document.getElementById("status-jogo").innerText = "você completou todos os pares!";
           }
         } else {
-          setTimeout(() => {
-            first.classList.remove('flipped');
-            second.classList.remove('flipped');
-            first.innerHTML = `<span class="tile-back-mark">✦</span>`;
-            second.innerHTML = `<span class="tile-back-mark">✦</span>`;
-            selectedTiles = [];
-            gameLocked = false;
+          setTimeout(function () {
+            viradas[0].btn.classList.remove("virada");
+            viradas[1].btn.classList.remove("virada");
+            viradas[0].btn.innerText = "?";
+            viradas[1].btn.innerText = "?";
+            viradas = [];
+            travado = false;
           }, 700);
         }
       }
     }
 
-    setupMemoryGame();
+    iniciarJogo();
   </script>
 </body>
 </html>
