@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eternamente — Feliz Três Anos, Maria Luísa</title>
+  <title>eternamente — feliz três anos, maria luísa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -36,6 +36,7 @@
       align-items: center;
       overflow-x: hidden;
       position: relative;
+      text-transform: lowercase;
     }
 
     /* Detalhes decorativos nas laterais */
@@ -123,7 +124,6 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.78rem;
       letter-spacing: 0.1em;
-      text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
       box-shadow: 2px 3px 0 rgba(20, 71, 168, 0.35);
@@ -228,7 +228,6 @@
 
     .vinyl-tag {
       font-size: 0.72rem;
-      text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--blue-deeper);
       font-weight: 500;
@@ -250,7 +249,6 @@
       font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.15em;
-      text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -281,7 +279,6 @@
       display: flex;
       justify-content: space-between;
       font-size: 0.76rem;
-      text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--blue-deeper);
       padding-bottom: 0.75rem;
@@ -347,7 +344,8 @@
       border: 1.5px dashed var(--blue-dark);
       border-radius: 12px;
       padding: 1rem;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
+      position: relative;
     }
 
     .map-svg {
@@ -360,33 +358,85 @@
       cursor: pointer;
     }
 
-    .map-node .node-ring {
-      transition: all 0.2s ease;
+    .pulse-ring {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
-    .map-node.active .node-ring {
-      r: 13;
+    .map-node.active .pulse-ring {
+      opacity: 0.65;
+      animation: pinPulse 1.6s ease-out infinite;
+    }
+
+    @keyframes pinPulse {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .map-node.active .node-core {
       fill: var(--blue-dark);
     }
 
+    .map-progress-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--blue-deeper);
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed rgba(20, 71, 168, 0.28);
+    }
+
+    /* Legenda só aparece ao clicar em algum lugar */
     .active-place-banner {
-      background: var(--cream-paper);
-      border-left: 4px solid var(--blue-dark);
-      border-radius: 8px;
-      padding: 1rem 1.2rem;
+      display: none;
+      background: #FFFFFF;
+      border: 1.5px solid var(--blue-dark);
+      border-left: 5px solid var(--blue-dark);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
       margin-bottom: 1.35rem;
-      min-height: 74px;
+      animation: fadeCraft 0.3s ease;
+    }
+
+    .active-place-banner.visible {
+      display: block;
+    }
+
+    .active-place-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.3rem;
     }
 
     .active-place-title {
       font-family: 'Times New Roman', Times, serif;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
+      color: var(--red-bg);
+    }
+
+    .close-caption-btn {
+      background: transparent;
+      border: 1px dashed var(--blue-dark);
       color: var(--blue-deeper);
-      margin-bottom: 0.25rem;
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .close-caption-btn:hover {
+      background: var(--blue-dark);
+      color: #FFFFFF;
     }
 
     .active-place-desc {
-      font-size: 0.92rem;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.12rem;
       color: var(--ink);
     }
 
@@ -406,22 +456,28 @@
       transition: all 0.2s ease;
     }
 
-    .place-btn-card:hover,
+    .place-btn-card:hover {
+      border-style: solid;
+      border-color: var(--blue-dark);
+      transform: translateY(-2px);
+    }
+
     .place-btn-card.active {
       border-style: solid;
       border-color: var(--blue-dark);
       background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(20, 71, 168, 0.14);
     }
 
     .place-btn-name {
       font-family: 'Times New Roman', Times, serif;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       color: var(--red-bg);
       margin-bottom: 0.2rem;
     }
 
-    .place-btn-caption {
-      font-size: 0.84rem;
+    .place-btn-hint {
+      font-size: 0.78rem;
       color: var(--ink-soft);
     }
 
@@ -439,7 +495,6 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.78rem;
       letter-spacing: 0.14em;
-      text-transform: uppercase;
       cursor: pointer;
       transition: transform 0.2s ease, background 0.2s ease;
     }
@@ -548,7 +603,6 @@
       border-radius: 999px;
       font-size: 0.76rem;
       letter-spacing: 0.12em;
-      text-transform: uppercase;
       cursor: pointer;
     }
 
@@ -583,7 +637,6 @@
     .voucher-label {
       font-size: 0.68rem;
       letter-spacing: 0.14em;
-      text-transform: uppercase;
       color: var(--blue-deeper);
       font-weight: 500;
       display: block;
@@ -664,14 +717,21 @@
 
     .namoro-voucher.open .voucher-label,
     .namoro-voucher.open .voucher-heading,
-    .namoro-voucher.open .voucher-content {
+    .namoro-voucher.open .voucher-content,
+    .namoro-voucher.open .voucher-tap {
       color: #FFFFFF;
       border-top-color: rgba(255, 255, 255, 0.45);
     }
 
+    .namoro-voucher.open .voucher-tap {
+      display: none;
+    }
+
     .namoro-voucher.open .voucher-content {
-      font-size: 1.3rem;
+      display: block;
+      font-size: 1.35rem;
       line-height: 1.55;
+      animation: fadeCraft 0.3s ease;
     }
 
     .craft-footer {
@@ -738,12 +798,12 @@
 
   <div class="page-shell">
 
-    <nav class="top-tabs" aria-label="Navegação do site">
-      <button class="tab-btn active" onclick="showTab('inicio', this)">Início</button>
-      <button class="tab-btn" onclick="showTab('mapas', this)">Mapas</button>
-      <button class="tab-btn" onclick="showTab('jardim', this)">Jardim</button>
-      <button class="tab-btn" onclick="showTab('joguinho', this)">Joguinho</button>
-      <button class="tab-btn" onclick="showTab('presentes', this)">Presentes</button>
+    <nav class="top-tabs" aria-label="navegação do site">
+      <button class="tab-btn active" onclick="showTab('inicio', this)">início</button>
+      <button class="tab-btn" onclick="showTab('mapas', this)">mapas</button>
+      <button class="tab-btn" onclick="showTab('jardim', this)">jardim</button>
+      <button class="tab-btn" onclick="showTab('joguinho', this)">joguinho</button>
+      <button class="tab-btn" onclick="showTab('presentes', this)">presentes</button>
     </nav>
 
     <section class="section-view active" id="view-inicio">
@@ -755,7 +815,7 @@
           </div>
         </div>
         <div class="vinyl-player-col">
-          <p class="vinyl-tag">Vinil &bull; Eternamente — Gal Costa</p>
+          <p class="vinyl-tag">vinil &bull; eternamente — gal costa</p>
           <iframe
             style="border-radius:10px"
             src="https://open.spotify.com/embed/track/1ngbz6irbfEmpsYcZhzX6L?utm_source=generator"
@@ -770,98 +830,115 @@
 
       <div class="letter-cta-wrap">
         <button class="letter-open-btn" onclick="toggleLetterSheet()">
-          ABRA A CARTINHA PARA UMA SURPRESA
+          abra a cartinha para uma surpresa
         </button>
       </div>
 
       <article class="letter-sheet" id="letterSheet">
         <div class="letter-meta">
-          <span>Para Maria Luísa</span>
-          <span>Três anos</span>
+          <span>para maria luísa</span>
+          <span>três anos</span>
         </div>
-        <h1 class="letter-headline">Meu maior amor. Eu te amo com todo meu coração.</h1>
+        <h1 class="letter-headline">meu maior amor. eu te amo com todo meu coração.</h1>
         <p class="letter-paragraph">
-          Fiz esse pequeno espaço para guardar um pouco da nossa história, dos lugares por onde passamos e de tudo o que eu sinto por você. Cada detalhe foi pensado para te lembrar o quanto você transforma meus dias.
+          fiz esse pequeno espaço para guardar um pouco da nossa história, dos lugares por onde passamos e de tudo o que eu sinto por você. cada detalhe foi pensado para te lembrar o quanto você transforma meus dias.
         </p>
-        <div class="letter-closing">Com todo o meu amor.</div>
+        <div class="letter-closing">com todo o meu amor.</div>
       </article>
     </section>
 
     <section class="section-view" id="view-mapas">
       <div class="craft-panel">
-        <h2 class="craft-title">Mapas</h2>
-        <p class="craft-sub">Clique nos pontos do mapa ou nos cartões abaixo para navegar pelos nossos lugares</p>
+        <h2 class="craft-title">mapas</h2>
+        <p class="craft-sub">toque em algum lugar no mapa para revelar a legenda</p>
 
         <div class="interactive-map-box">
-          <svg class="map-svg" id="placesMapSvg" viewBox="0 0 600 225" role="img" aria-label="Mapa interativo dos nossos lugares">
-            <path d="M75 56 L175 84 L275 124 L350 152 L435 126 L520 170" fill="none" stroke="#1447A8" stroke-width="2" stroke-dasharray="5 5" />
+          <svg class="map-svg" id="placesMapSvg" viewBox="0 0 600 225" role="img" aria-label="mapa interativo dos nossos lugares">
+            <!-- Trajeto base pontilhado -->
+            <path d="M75 56 L175 84 L275 124 L350 152 L435 126 L520 170" fill="none" stroke="rgba(20, 71, 168, 0.28)" stroke-width="2" stroke-dasharray="5 5" />
+            <!-- Trajeto destacado conforme clique -->
+            <polyline id="activeRouteLine" points="" fill="none" stroke="#1447A8" stroke-width="2.5" stroke-linecap="round" />
 
-            <g class="map-node active" id="node-0" onclick="selectPlace(0)">
-              <circle class="node-ring" cx="75" cy="56" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="75" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">McDonald's Central</text>
+            <g class="map-node" id="node-0" onclick="selectPlace(0)">
+              <circle class="pulse-ring" cx="75" cy="56" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
+              <circle class="node-core" cx="75" cy="56" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="75" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">mcdonald's central</text>
             </g>
 
             <g class="map-node" id="node-1" onclick="selectPlace(1)">
-              <circle class="node-ring" cx="275" cy="124" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="275" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">Botafogo Praia</text>
+              <circle class="pulse-ring" cx="275" cy="124" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
+              <circle class="node-core" cx="275" cy="124" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="275" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">botafogo praia</text>
             </g>
 
             <g class="map-node" id="node-2" onclick="selectPlace(2)">
-              <circle class="node-ring" cx="435" cy="126" r="10" fill="#1447A8" stroke="#F5E2D7" stroke-width="2" />
-              <text x="435" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">UFRJ Praia Vermelha</text>
+              <circle class="pulse-ring" cx="435" cy="126" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
+              <circle class="node-core" cx="435" cy="126" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="435" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">ufrj praia vermelha</text>
             </g>
 
             <g class="map-node" id="node-3" onclick="selectPlace(3)">
-              <circle class="node-ring" cx="350" cy="152" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="350" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">Shopping Rio Sul</text>
+              <circle class="pulse-ring" cx="350" cy="152" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
+              <circle class="node-core" cx="350" cy="152" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="350" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">shopping rio sul</text>
             </g>
 
             <g class="map-node" id="node-4" onclick="selectPlace(4)">
-              <circle class="node-ring" cx="175" cy="84" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="175" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">Odeon Cinema</text>
+              <circle class="pulse-ring" cx="175" cy="84" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
+              <circle class="node-core" cx="175" cy="84" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="175" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">odeon cinema</text>
             </g>
 
             <g class="map-node" id="node-5" onclick="selectPlace(5)">
-              <circle class="node-ring" cx="520" cy="170" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
-              <text x="520" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">Motel Vanity</text>
+              <circle class="pulse-ring" cx="520" cy="170" r="10" fill="none" stroke="#1447A8" stroke-width="2" />
+              <circle class="node-core" cx="520" cy="170" r="9" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="520" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">motel vanity</text>
             </g>
           </svg>
+
+          <div class="map-progress-bar">
+            <span id="visitedCountText">lugares visitados: 0 de 6</span>
+            <span id="mapHintText">toque em um ponto para ver a legenda</span>
+          </div>
         </div>
 
         <div class="active-place-banner" id="activePlaceBanner">
-          <div class="active-place-title" id="activePlaceTitle">McDonald's da Central</div>
-          <div class="active-place-desc" id="activePlaceDesc">minha agenda esta sempre livre para voce</div>
+          <div class="active-place-top">
+            <div class="active-place-title" id="activePlaceTitle"></div>
+            <button type="button" class="close-caption-btn" onclick="clearPlaceSelection()">fechar</button>
+          </div>
+          <div class="active-place-desc" id="activePlaceDesc"></div>
         </div>
 
         <div class="places-grid">
-          <button type="button" class="place-btn-card active" onclick="selectPlace(0)">
-            <div class="place-btn-name">McDonald's da Central</div>
-            <div class="place-btn-caption">minha agenda esta sempre livre para voce</div>
+          <button type="button" class="place-btn-card" onclick="selectPlace(0)">
+            <div class="place-btn-name">mcdonald's da central</div>
+            <div class="place-btn-hint">toque para ver a legenda</div>
           </button>
 
           <button type="button" class="place-btn-card" onclick="selectPlace(1)">
-            <div class="place-btn-name">Botafogo Praia Shopping</div>
-            <div class="place-btn-caption">escada shopping</div>
+            <div class="place-btn-name">botafogo praia shopping</div>
+            <div class="place-btn-hint">toque para ver a legenda</div>
           </button>
 
           <button type="button" class="place-btn-card" onclick="selectPlace(2)">
-            <div class="place-btn-name">UFRJ Praia Vermelha</div>
-            <div class="place-btn-caption">onde tudo começou</div>
+            <div class="place-btn-name">ufrj praia vermelha</div>
+            <div class="place-btn-hint">toque para ver a legenda</div>
           </button>
 
           <button type="button" class="place-btn-card" onclick="selectPlace(3)">
-            <div class="place-btn-name">Shopping Rio Sul</div>
-            <div class="place-btn-caption">amo dividir meu dia com voce</div>
+            <div class="place-btn-name">shopping rio sul</div>
+            <div class="place-btn-hint">toque para ver a legenda</div>
           </button>
 
           <button type="button" class="place-btn-card" onclick="selectPlace(4)">
-            <div class="place-btn-name">Odeon Cinema</div>
-            <div class="place-btn-caption">me sinto em um filme com voce, e foi assim desde o inicio</div>
+            <div class="place-btn-name">odeon cinema</div>
+            <div class="place-btn-hint">toque para ver a legenda</div>
           </button>
 
           <button type="button" class="place-btn-card" onclick="selectPlace(5)">
-            <div class="place-btn-name">Motel Vanity Copacabana</div>
-            <div class="place-btn-caption">nem preciso dizer o motivo</div>
+            <div class="place-btn-name">motel vanity copacabana</div>
+            <div class="place-btn-hint">toque para ver a legenda</div>
           </button>
         </div>
       </div>
@@ -869,15 +946,15 @@
 
     <section class="section-view" id="view-jardim">
       <div class="craft-panel garden-center">
-        <h2 class="craft-title">Jardim</h2>
-        <p class="craft-sub">Toque no jardim para fazer surgir um lírio</p>
+        <h2 class="craft-title">jardim</h2>
+        <p class="craft-sub">toque no jardim para fazer surgir um lírio</p>
 
         <button type="button" class="touch-garden-btn" onclick="openLilyGarden()">
-          Tocar no jardim
+          tocar no jardim
         </button>
 
         <div class="lily-card-rise" id="lilyCardRise">
-          <svg class="lily-svg" viewBox="0 0 140 140" role="img" aria-label="Lírio">
+          <svg class="lily-svg" viewBox="0 0 140 140" role="img" aria-label="lírio">
             <path d="M70 76 L70 132" stroke="#3B6E47" stroke-width="3" stroke-linecap="round" fill="none" />
             <path d="M70 108 Q44 98 34 114 Q52 120 70 108 Z" fill="#4E875B" />
             <path d="M70 100 Q96 90 106 106 Q88 112 70 100 Z" fill="#4E875B" />
@@ -895,7 +972,7 @@
           </svg>
 
           <p class="lily-declaration">
-            lirios porque eu sei que sao suas favoritas, e ja que em um relacionamento elas significam declaracao sincera, quero dizer que meu amor por voce e o mais genuino e sincero do mundo te amo maria luisa
+            lírios porque eu sei que são suas favoritas, e já que em um relacionamento elas significam declaração sincera, quero dizer que meu amor por você é o mais genuíno e sincero do mundo. te amo, maria luísa.
           </p>
         </div>
       </div>
@@ -903,68 +980,68 @@
 
     <section class="section-view" id="view-joguinho">
       <div class="craft-panel game-wrap">
-        <h2 class="craft-title">Joguinho</h2>
-        <p class="craft-sub">Encontre os pares com as nossas personagens</p>
+        <h2 class="craft-title">joguinho</h2>
+        <p class="craft-sub">encontre os pares com as nossas personagens</p>
 
-        <p class="game-status-text" id="gameStatusText">Forme os 4 pares para completar</p>
+        <p class="game-status-text" id="gameStatusText">forme os 4 pares para completar</p>
         <div class="game-grid" id="gameGrid"></div>
-        <button type="button" class="restart-game-btn" onclick="setupMemoryGame()">Reiniciar</button>
+        <button type="button" class="restart-game-btn" onclick="setupMemoryGame()">reiniciar</button>
       </div>
     </section>
 
     <section class="section-view" id="view-presentes">
       <div class="craft-panel">
-        <h2 class="craft-title">Vales Presentes</h2>
+        <h2 class="craft-title">vales presentes</h2>
         <p class="craft-sub">
-          o dinheiro falta mas a vontade de te encher de presente nao. por isso: aqui alguns presentes para voce nessa data.
+          o dinheiro falta, mas a vontade de te encher de presente não. por isso: aqui alguns presentes para você nessa data.
         </p>
 
         <div class="vouchers-grid">
           <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">Vale 01</span>
+            <span class="voucher-label">vale 01</span>
             <h3 class="voucher-heading">vale maquiagem</h3>
-            <p class="voucher-tap">Toque para abrir</p>
-            <p class="voucher-content">com esse vale voce pode comprar diversas maquiagens da wonder</p>
+            <p class="voucher-tap">toque para abrir</p>
+            <p class="voucher-content">com esse vale você pode comprar diversas maquiagens da wonder</p>
           </div>
 
           <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">Vale 02</span>
+            <span class="voucher-label">vale 02</span>
             <h3 class="voucher-heading">vale plano jenny prioli</h3>
-            <p class="voucher-tap">Toque para abrir</p>
-            <p class="voucher-content">com esse vale voce tem acesso ilimitado ao plano pago da jenny</p>
+            <p class="voucher-tap">toque para abrir</p>
+            <p class="voucher-content">com esse vale você tem acesso ilimitado ao plano pago da jenny</p>
           </div>
 
           <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">Vale 03</span>
+            <span class="voucher-label">vale 03</span>
             <h3 class="voucher-heading">vale beijinho</h3>
-            <p class="voucher-tap">Toque para abrir</p>
-            <p class="voucher-content">com esse vale voce pode ganhar infinitos beijos meus</p>
+            <p class="voucher-tap">toque para abrir</p>
+            <p class="voucher-content">com esse vale você pode ganhar infinitos beijos meus</p>
           </div>
 
           <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">Vale 04</span>
+            <span class="voucher-label">vale 04</span>
             <h3 class="voucher-heading">vale focault</h3>
-            <p class="voucher-tap">Toque para abrir</p>
-            <p class="voucher-content">com esse vale voce consegue ressucitar essa pessoa tao especial</p>
+            <p class="voucher-tap">toque para abrir</p>
+            <p class="voucher-content">com esse vale você consegue ressuscitar essa pessoa tão especial</p>
           </div>
 
           <div class="gift-voucher" onclick="this.classList.toggle('open')">
-            <span class="voucher-label">Vale 05</span>
-            <h3 class="voucher-heading">vale macarrao</h3>
-            <p class="voucher-tap">Toque para abrir</p>
-            <p class="voucher-content">com esse vale voce consegue com que sua namorada faca uma quantidade enorme de macarrao</p>
+            <span class="voucher-label">vale 05</span>
+            <h3 class="voucher-heading">vale macarrão</h3>
+            <p class="voucher-tap">toque para abrir</p>
+            <p class="voucher-content">com esse vale você consegue com que sua namorada faça uma quantidade enorme de macarrão</p>
           </div>
         </div>
 
         <div class="prelude-note">
-          <p>nao posso te dar muitas coisas, mas uma posso te dar, abra o ultimo vale e depois olhe pra mim.</p>
+          <p>não posso te dar muitas coisas, mas uma posso te dar: abra o último vale e depois olhe pra mim.</p>
         </div>
 
         <div class="namoro-voucher" onclick="this.classList.toggle('open')">
-          <span class="voucher-label">Vale 06</span>
-          <h3 class="voucher-heading">quer namorar comigo de novo?</h3>
-          <p class="voucher-tap">Toque para abrir</p>
-          <p class="voucher-content">nao posso te dar muitas coisas, mas uma coisa muito especial eu posso, olhe para mim.</p>
+          <span class="voucher-label">vale 06</span>
+          <h3 class="voucher-heading">vale namoro</h3>
+          <p class="voucher-tap">toque para abrir</p>
+          <p class="voucher-content">você quer namorar comigo de novo?</p>
         </div>
       </div>
     </section>
@@ -995,22 +1072,73 @@
     }
 
     const placesData = [
-      { title: "McDonald's da Central", desc: "minha agenda esta sempre livre para voce" },
-      { title: "Botafogo Praia Shopping", desc: "escada shopping" },
-      { title: "UFRJ Praia Vermelha", desc: "onde tudo começou" },
-      { title: "Shopping Rio Sul", desc: "amo dividir meu dia com voce" },
-      { title: "Odeon Cinema", desc: "me sinto em um filme com voce, e foi assim desde o inicio" },
-      { title: "Motel Vanity Copacabana", desc: "nem preciso dizer o motivo" }
+      {
+        title: "mcdonald's da central",
+        desc: "minha agenda está sempre livre para você",
+        coords: "75,56"
+      },
+      {
+        title: "botafogo praia shopping",
+        desc: "escada shopping",
+        coords: "275,124"
+      },
+      {
+        title: "ufrj praia vermelha",
+        desc: "onde tudo começou",
+        coords: "435,126"
+      },
+      {
+        title: "shopping rio sul",
+        desc: "amo dividir meu dia com você",
+        coords: "350,152"
+      },
+      {
+        title: "odeon cinema",
+        desc: "me sinto em um filme com você, e foi assim desde o início",
+        coords: "175,84"
+      },
+      {
+        title: "motel vanity copacabana",
+        desc: "nem preciso dizer o motivo",
+        coords: "520,170"
+      }
     ];
 
+    const visitedPlaces = new Set();
+    const routeHistory = [];
+
     function selectPlace(index) {
+      visitedPlaces.add(index);
+      if (routeHistory[routeHistory.length - 1] !== index) {
+        routeHistory.push(index);
+      }
+
       document.querySelectorAll('.map-node').forEach((node, i) => node.classList.toggle('active', i === index));
       document.querySelectorAll('.place-btn-card').forEach((card, i) => card.classList.toggle('active', i === index));
+
       const chosen = placesData[index];
-      if (chosen) {
+      const banner = document.getElementById('activePlaceBanner');
+      if (chosen && banner) {
         document.getElementById('activePlaceTitle').textContent = chosen.title;
         document.getElementById('activePlaceDesc').textContent = chosen.desc;
+        banner.classList.add('visible');
       }
+
+      const routeLine = document.getElementById('activeRouteLine');
+      if (routeLine) {
+        routeLine.setAttribute('points', routeHistory.map(i => placesData[i].coords).join(' '));
+      }
+
+      document.getElementById('visitedCountText').textContent =
+        `lugares visitados: ${visitedPlaces.size} de ${placesData.length}`;
+      document.getElementById('mapHintText').textContent =
+        visitedPlaces.size === placesData.length ? 'você explorou todos os lugares' : 'toque em outro ponto';
+    }
+
+    function clearPlaceSelection() {
+      document.getElementById('activePlaceBanner').classList.remove('visible');
+      document.querySelectorAll('.map-node').forEach(node => node.classList.remove('active'));
+      document.querySelectorAll('.place-btn-card').forEach(card => card.classList.remove('active'));
     }
 
     function openLilyGarden() {
@@ -1020,7 +1148,7 @@
     }
 
     const svgCoquinhosVerdes = `
-      <svg viewBox="0 0 80 80" width="54" height="54" aria-label="Personagem cabelo verde com dois coquinhos">
+      <svg viewBox="0 0 80 80" width="54" height="54" aria-label="personagem cabelo verde com dois coquinhos">
         <circle cx="24" cy="24" r="11" fill="#236B38" />
         <circle cx="56" cy="24" r="11" fill="#236B38" />
         <circle cx="40" cy="44" r="21" fill="#F2D7B6" stroke="#29100E" stroke-width="1.5" />
@@ -1031,7 +1159,7 @@
     `;
 
     const svgCabeloVermelho = `
-      <svg viewBox="0 0 80 80" width="54" height="54" aria-label="Personagem moreninha de cabelo vermelho">
+      <svg viewBox="0 0 80 80" width="54" height="54" aria-label="personagem moreninha de cabelo vermelho">
         <path d="M18 42 Q20 16 40 16 Q60 16 62 42 L64 62 L54 62 L53 38 L27 38 L26 62 L16 62 Z" fill="#B8292F" />
         <circle cx="40" cy="44" r="18" fill="#B67A4B" stroke="#29100E" stroke-width="1.5" />
         <circle cx="34" cy="42" r="2.7" fill="#29100E" />
@@ -1041,7 +1169,7 @@
     `;
 
     const svgLacoAzul = `
-      <svg viewBox="0 0 80 80" width="52" height="52" aria-label="Laço azul bordado">
+      <svg viewBox="0 0 80 80" width="52" height="52" aria-label="laço azul bordado">
         <path d="M40 40 L20 26 L20 54 Z" fill="#1447A8" />
         <path d="M40 40 L60 26 L60 54 Z" fill="#1447A8" />
         <circle cx="40" cy="40" r="6" fill="#F5E2D7" stroke="#0E3278" stroke-width="2" />
@@ -1049,7 +1177,7 @@
     `;
 
     const svgFlorBordada = `
-      <svg viewBox="0 0 80 80" width="52" height="52" aria-label="Flor bordada">
+      <svg viewBox="0 0 80 80" width="52" height="52" aria-label="flor bordada">
         <circle cx="40" cy="24" r="9" fill="#BA3D35" />
         <circle cx="40" cy="56" r="9" fill="#BA3D35" />
         <circle cx="24" cy="40" r="9" fill="#BA3D35" />
@@ -1077,7 +1205,7 @@
       selectedTiles = [];
       completedPairs = 0;
       gameLocked = false;
-      status.textContent = 'Forme os 4 pares para completar';
+      status.textContent = 'forme os 4 pares para completar';
 
       boardDeck = [...gamePairs, ...gamePairs].sort(() => Math.random() - 0.5);
 
@@ -1110,7 +1238,7 @@
           gameLocked = false;
 
           if (completedPairs === gamePairs.length) {
-            document.getElementById('gameStatusText').textContent = 'Você completou todos os pares!';
+            document.getElementById('gameStatusText').textContent = 'você completou todos os pares!';
           }
         } else {
           setTimeout(() => {
