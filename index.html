@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eternamente</title>
+  <title>Eternamente — Feliz Três Anos, Maria Luísa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-red: #BA3D35;
-      --red-deep: #962E27;
+      --red-bg: #BA3D35;
+      --red-deep: #8C2822;
       --cream: #F5E2D7;
-      --cream-light: #FBF1EB;
-      --blue: #529BFC;
-      --blue-deep: #327CE0;
-      --ink: #2B110F;
-      --ink-soft: #63332F;
+      --cream-paper: #FBF2EC;
+      --blue-dark: #1D5FD6;
+      --blue-deeper: #1345A3;
+      --ink: #29100E;
+      --ink-soft: #5E302C;
     }
 
     * {
@@ -25,280 +25,333 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      background-color: var(--bg-red);
+      background-color: var(--red-bg);
       color: var(--cream);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 300;
       min-height: 100vh;
-      padding: 2.5rem 1.25rem 5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    h1, h2, h3, .serif {
-      font-family: 'Times New Roman', Times, Georgia, serif;
-      font-weight: 400;
+    /* Detalhes decorativos de bordado e linha nas laterais */
+    .side-craft {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 44px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
     }
 
-    .container {
+    .side-craft.left {
+      left: 6px;
+    }
+
+    .side-craft.right {
+      right: 6px;
+      transform: scaleX(-1);
+    }
+
+    @media (max-width: 820px) {
+      .side-craft {
+        width: 22px;
+        opacity: 0.45;
+      }
+    }
+
+    /* Faixa rodando no topo */
+    .marquee-banner {
+      width: 100%;
+      background: var(--cream);
+      color: var(--blue-deeper);
+      border-bottom: 2px dashed var(--blue-dark);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.55rem 0;
+      position: relative;
+      z-index: 5;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marqueeScroll 18s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      padding: 0 2rem;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Container central com moldura de colagem/costura */
+    .page-shell {
       width: 100%;
       max-width: 720px;
+      padding: 1.5rem 1.25rem 2.5rem;
+      position: relative;
+      z-index: 2;
+      flex: 1;
     }
 
-    /* 1. SEÇÃO VINIL + SPOTIFY */
-    .vinyl-section {
+    /* Abas sempre no topo */
+    .top-tabs {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 0.55rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
       background: var(--cream);
       color: var(--ink);
-      padding: 1.25rem 1.5rem;
-      border-radius: 16px;
-      margin-bottom: 2.25rem;
-      border: 1px solid rgba(245, 226, 215, 0.3);
-      box-shadow: 0 12px 30px rgba(43, 17, 15, 0.18);
+      border: 1.5px dashed var(--blue-dark);
+      padding: 0.55rem 1.15rem;
+      border-radius: 6px 12px 8px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 2px 3px 0 rgba(29, 95, 214, 0.35);
     }
 
-    .vinyl-disc {
+    .tab-btn:hover {
+      transform: translateY(-2px) rotate(-0.8deg);
+      border-style: solid;
+    }
+
+    .tab-btn.active {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+      border-style: solid;
+      border-color: var(--cream);
+      box-shadow: 2px 3px 0 var(--red-deep);
+    }
+
+    /* Seções */
+    .section-view {
+      display: none;
+      animation: fadeCraft 0.35s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    /* PÁGINA INICIAL: apenas música em vinil + cartinha */
+    .vinyl-card {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 1.35rem 1.5rem;
+      border-radius: 10px 18px 12px 16px;
+      border: 2px dashed var(--blue-dark);
+      outline: 5px solid var(--cream);
+      box-shadow: 0 12px 28px rgba(36, 12, 10, 0.25);
+      margin-bottom: 2.25rem;
+      position: relative;
+    }
+
+    /* Fita adesiva de colagem no topo */
+    .tape-strip {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 84px;
+      height: 20px;
+      background: rgba(29, 95, 214, 0.28);
+      border-left: 1px dashed rgba(29, 95, 214, 0.6);
+      border-right: 1px dashed rgba(29, 95, 214, 0.6);
+    }
+
+    .vinyl-rotor {
       width: 96px;
       height: 96px;
       min-width: 96px;
       border-radius: 50%;
       background: repeating-radial-gradient(
         circle at center,
-        #181818 0px,
-        #181818 3px,
+        #161616 0px,
+        #161616 3px,
         #262626 4px,
-        #141414 6px
+        #121212 6px
       );
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-      animation: spinVinyl 12s linear infinite;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
+      animation: spinDisc 11s linear infinite;
     }
 
-    .vinyl-disc::after {
-      content: '';
-      position: absolute;
-      inset: 6px;
+    .vinyl-center {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .vinyl-label {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--bg-red);
+      background: var(--blue-dark);
       border: 2px solid var(--cream);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .vinyl-hole {
-      width: 7px;
-      height: 7px;
+    .vinyl-pinhole {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--cream);
     }
 
-    @keyframes spinVinyl {
+    @keyframes spinDisc {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    .spotify-side {
+    .vinyl-player-col {
       flex: 1;
       min-width: 0;
     }
 
-    .vinyl-caption {
+    .vinyl-tag {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--ink-soft);
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
+      color: var(--blue-deeper);
+      font-weight: 500;
+      margin-bottom: 0.45rem;
     }
 
-    .blue-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--blue);
-      display: inline-block;
-    }
-
-    /* 2. BOTÃO MINIMALISTA + CARTA */
-    .letter-trigger-area {
+    .letter-cta-wrap {
       text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .minimal-trigger {
-      background: transparent;
-      color: var(--cream);
-      border: 1px solid var(--cream);
-      padding: 0.85rem 1.75rem;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .minimal-trigger:hover {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #FFFFFF;
-    }
-
-    .letter-box {
-      display: none;
-      background: var(--cream);
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 2.25rem 2rem;
-      margin-bottom: 2.5rem;
-      border-top: 4px solid var(--blue);
-      box-shadow: 0 14px 34px rgba(43, 17, 15, 0.2);
-      animation: fadeSlide 0.4s ease;
-    }
-
-    .letter-box.open {
-      display: block;
-    }
-
-    .letter-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      padding-bottom: 0.9rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(186, 61, 53, 0.2);
-    }
-
-    .letter-title {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.85rem;
-      color: var(--bg-red);
-      text-align: center;
-      margin-bottom: 1.25rem;
-      line-height: 1.25;
-    }
-
-    .letter-text {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.1rem;
-      line-height: 1.75;
-      text-align: justify;
-      color: var(--ink);
-      margin-bottom: 1.5rem;
-    }
-
-    .letter-sign {
-      font-family: 'Times New Roman', Times, serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--blue-deep);
-      text-align: right;
-    }
-
-    /* 3. ABAS DE NAVEGAÇÃO */
-    .tabs-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
       margin-bottom: 1.75rem;
     }
 
-    .tab-pill {
-      background: rgba(245, 226, 215, 0.14);
-      color: var(--cream);
-      border: 1px solid rgba(245, 226, 215, 0.45);
-      padding: 0.6rem 1.3rem;
+    .letter-open-btn {
+      background: var(--cream);
+      color: var(--blue-deeper);
+      border: 2px dashed var(--blue-dark);
+      padding: 0.85rem 1.65rem;
       border-radius: 999px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .tab-pill:hover {
-      border-color: var(--cream);
-      background: rgba(245, 226, 215, 0.24);
+    .letter-open-btn:hover {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+      border-style: solid;
     }
 
-    .tab-pill.active {
-      background: var(--cream);
-      color: var(--bg-red);
-      border-color: var(--cream);
-      font-weight: 500;
-    }
-
-    .tab-pill.active .pill-accent {
-      background: var(--blue);
-    }
-
-    /* PAINÉIS DAS ABAS */
-    .tab-panel {
+    .letter-sheet {
       display: none;
-      background: var(--cream);
+      background: var(--cream-paper);
       color: var(--ink);
-      border-radius: 16px;
-      padding: 2.25rem 1.75rem;
-      box-shadow: 0 14px 34px rgba(43, 17, 15, 0.2);
-      animation: fadeSlide 0.35s ease;
+      padding: 2.2rem 1.9rem;
+      border-radius: 8px 16px 10px 14px;
+      border: 2px dashed var(--blue-dark);
+      outline: 6px solid var(--cream);
+      box-shadow: 0 14px 32px rgba(36, 12, 10, 0.25);
+      animation: fadeCraft 0.35s ease;
     }
 
-    .tab-panel.active {
+    .letter-sheet.open {
       display: block;
     }
 
-    .panel-title {
-      font-size: 2rem;
-      color: var(--bg-red);
-      text-align: center;
-      margin-bottom: 0.4rem;
+    .letter-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-deeper);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.3rem;
+      border-bottom: 1px dashed var(--blue-dark);
     }
 
-    .panel-subtitle {
+    .letter-headline {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.8rem;
+      color: var(--red-bg);
+      text-align: center;
+      margin-bottom: 1.2rem;
+      line-height: 1.25;
+    }
+
+    .letter-paragraph {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.12rem;
+      line-height: 1.78;
+      text-align: justify;
+      margin-bottom: 1.4rem;
+    }
+
+    .letter-closing {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--blue-deeper);
+      text-align: right;
+    }
+
+    /* CAIXA PADRÃO DAS ABAS INTERNAS */
+    .craft-panel {
+      background: var(--cream);
+      color: var(--ink);
+      padding: 2.1rem 1.7rem;
+      border-radius: 10px 18px 12px 16px;
+      border: 2px dashed var(--blue-dark);
+      outline: 5px solid var(--cream);
+      box-shadow: 0 14px 32px rgba(36, 12, 10, 0.24);
+      position: relative;
+    }
+
+    .craft-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 2rem;
+      color: var(--red-bg);
+      text-align: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .craft-sub {
       text-align: center;
       font-size: 0.88rem;
       color: var(--ink-soft);
       max-width: 540px;
-      margin: 0 auto 2rem;
+      margin: 0 auto 1.8rem;
     }
 
-    /* ABA MAPAS MINIMALISTA */
-    .minimal-map-canvas {
-      background: var(--cream-light);
-      border: 1px solid rgba(186, 61, 53, 0.22);
+    /* MAPA INTERATIVO */
+    .interactive-map-box {
+      background: var(--cream-paper);
+      border: 1.5px dashed var(--blue-dark);
       border-radius: 12px;
       padding: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
     }
 
     .map-svg {
@@ -307,680 +360,831 @@
       display: block;
     }
 
-    .map-pin {
+    .map-node {
       cursor: pointer;
-      transition: transform 0.2s ease;
     }
 
-    .map-pin:hover circle.pin-outer {
-      fill: var(--blue);
+    .map-node .node-ring {
+      transition: all 0.2s ease;
     }
 
-    .places-list {
+    .map-node.active .node-ring {
+      r: 13;
+      fill: var(--blue-dark);
+    }
+
+    .active-place-banner {
+      background: var(--cream-paper);
+      border-left: 4px solid var(--blue-dark);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.35rem;
+      min-height: 74px;
+    }
+
+    .active-place-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.25rem;
+      color: var(--blue-deeper);
+      margin-bottom: 0.25rem;
+    }
+
+    .active-place-desc {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .places-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.8rem;
     }
 
-    .place-item {
-      background: var(--cream-light);
-      border: 1px solid rgba(186, 61, 53, 0.18);
-      border-left: 3px solid var(--blue);
+    .place-btn-card {
+      text-align: left;
+      background: var(--cream-paper);
+      border: 1.5px dashed rgba(29, 95, 214, 0.45);
       border-radius: 10px;
-      padding: 0.95rem 1.1rem;
+      padding: 0.9rem 1rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .place-item:hover,
-    .place-item.selected {
+    .place-btn-card:hover,
+    .place-btn-card.active {
+      border-style: solid;
+      border-color: var(--blue-dark);
       background: #FFFFFF;
-      border-color: var(--blue);
     }
 
-    .place-name {
+    .place-btn-name {
       font-family: 'Times New Roman', Times, serif;
-      font-size: 1.15rem;
-      color: var(--bg-red);
-      margin-bottom: 0.25rem;
+      font-size: 1.12rem;
+      color: var(--red-bg);
+      margin-bottom: 0.2rem;
     }
 
-    .place-caption {
-      font-size: 0.85rem;
+    .place-btn-caption {
+      font-size: 0.84rem;
       color: var(--ink-soft);
-      font-style: italic;
     }
 
-    /* ABA JARDIM (LÍRIO) */
-    .garden-stage {
+    /* JARDIM */
+    .garden-center {
       text-align: center;
-      padding: 1.5rem 1rem;
     }
 
-    .garden-btn {
-      background: var(--blue);
+    .touch-garden-btn {
+      background: var(--blue-dark);
       color: #FFFFFF;
-      border: none;
-      padding: 0.85rem 1.8rem;
+      border: 2px dashed var(--cream);
+      padding: 0.85rem 1.7rem;
       border-radius: 999px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s ease, transform 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .garden-btn:hover {
-      background: var(--blue-deep);
+    .touch-garden-btn:hover {
+      background: var(--blue-deeper);
       transform: translateY(-2px);
     }
 
-    .lily-reveal {
+    .lily-card-rise {
       display: none;
       margin-top: 2rem;
-      padding: 2rem 1.5rem;
-      background: var(--cream-light);
-      border: 1px solid rgba(82, 155, 252, 0.5);
-      border-radius: 14px;
-      animation: riseBloom 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--cream-paper);
+      border: 2px dashed var(--blue-dark);
+      border-radius: 12px;
+      padding: 1.8rem 1.4rem;
+      animation: riseUpLily 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .lily-reveal.bloomed {
+    .lily-card-rise.visible {
       display: block;
     }
 
-    @keyframes riseBloom {
+    @keyframes riseUpLily {
       from {
         opacity: 0;
-        transform: translateY(28px) scale(0.95);
+        transform: translateY(36px);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
-    .lily-art {
-      width: 140px;
-      height: 140px;
-      margin: 0 auto 1.25rem;
+    .lily-svg {
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 1.1rem;
+      display: block;
     }
 
-    .lily-text {
+    .lily-declaration {
       font-family: 'Times New Roman', Times, serif;
-      font-size: 1.25rem;
-      line-height: 1.7;
+      font-size: 1.22rem;
+      line-height: 1.72;
       color: var(--ink);
-      max-width: 520px;
+      max-width: 530px;
       margin: 0 auto;
     }
 
-    /* ABA JOGUINHO */
-    .game-container {
+    /* JOGUINHO COM AS DUAS PERSONAGENS */
+    .game-wrap {
       text-align: center;
     }
 
-    .game-info {
-      font-size: 0.88rem;
-      color: var(--ink-soft);
+    .game-status-text {
+      font-size: 0.9rem;
+      color: var(--blue-deeper);
       margin-bottom: 1.25rem;
+      font-weight: 400;
     }
 
-    .memory-board {
+    .game-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.7rem;
-      max-width: 360px;
-      margin: 0 auto 1.5rem;
+      gap: 0.75rem;
+      max-width: 400px;
+      margin: 0 auto 1.4rem;
     }
 
-    .tile {
+    .char-tile {
       aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      border: 1px solid var(--bg-red);
-      background: var(--cream-light);
-      color: var(--bg-red);
-      font-family: 'Times New Roman', serif;
-      font-size: 1.5rem;
+      border-radius: 12px;
+      border: 2px dashed var(--blue-dark);
+      background: var(--cream-paper);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 6px;
       transition: all 0.2s ease;
     }
 
-    .tile.open,
-    .tile.done {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #FFFFFF;
-    }
-
-    .reset-btn {
-      background: transparent;
-      color: var(--bg-red);
-      border: 1px solid var(--bg-red);
-      padding: 0.6rem 1.3rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .reset-btn:hover {
-      background: var(--bg-red);
-      color: var(--cream);
-    }
-
-    /* ABA PRESENTES (ÚLTIMA ABA) */
-    .vouchers-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .voucher {
-      background: var(--cream-light);
-      border: 1px solid rgba(186, 61, 53, 0.25);
-      border-radius: 12px;
-      padding: 1.25rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      position: relative;
-    }
-
-    .voucher:hover {
-      border-color: var(--blue);
+    .char-tile:hover {
       transform: translateY(-2px);
     }
 
-    .voucher-num {
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--blue-deep);
-      font-weight: 500;
-      margin-bottom: 0.35rem;
-      display: block;
+    .char-tile.flipped,
+    .char-tile.matched {
+      border-style: solid;
+      background: #FFFFFF;
+      border-color: var(--blue-dark);
+      box-shadow: 0 4px 12px rgba(29, 95, 214, 0.2);
     }
 
-    .voucher-name {
+    .tile-back-mark {
       font-family: 'Times New Roman', Times, serif;
-      font-size: 1.35rem;
-      color: var(--bg-red);
+      font-size: 1.3rem;
+      color: var(--red-bg);
+    }
+
+    .restart-game-btn {
+      background: transparent;
+      color: var(--blue-deeper);
+      border: 1.5px dashed var(--blue-dark);
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .restart-game-btn:hover {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+      border-style: solid;
+    }
+
+    /* ABA PRESENTES (ÚLTIMA) */
+    .vouchers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .gift-voucher {
+      background: var(--cream-paper);
+      border: 2px dashed var(--blue-dark);
+      border-radius: 12px;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gift-voucher:hover {
+      border-style: solid;
+      transform: translateY(-2px);
+    }
+
+    .voucher-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-deeper);
+      font-weight: 500;
+      display: block;
       margin-bottom: 0.3rem;
     }
 
-    .voucher-hint {
+    .voucher-heading {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.32rem;
+      color: var(--red-bg);
+      margin-bottom: 0.25rem;
+    }
+
+    .voucher-tap {
       font-size: 0.8rem;
       color: var(--ink-soft);
     }
 
-    .voucher-detail {
+    .voucher-content {
       display: none;
-      margin-top: 0.8rem;
-      padding-top: 0.8rem;
-      border-top: 1px dashed rgba(186, 61, 53, 0.25);
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--blue-dark);
       font-family: 'Times New Roman', Times, serif;
       font-size: 1.05rem;
       color: var(--ink);
-      line-height: 1.5;
     }
 
-    .voucher.revealed .voucher-detail {
+    .gift-voucher.open .voucher-content {
       display: block;
-      animation: fadeSlide 0.3s ease;
+      animation: fadeCraft 0.3s ease;
     }
 
-    .voucher.revealed .voucher-hint {
+    .gift-voucher.open .voucher-tap {
       display: none;
     }
 
-    /* Aviso especial antes do 6º vale */
-    .final-prelude {
+    .prelude-note {
       text-align: center;
-      padding: 1.5rem 1.25rem;
-      margin: 1.5rem 0 1.25rem;
-      border-top: 1px solid rgba(186, 61, 53, 0.22);
-      border-bottom: 1px solid rgba(186, 61, 53, 0.22);
+      padding: 1.35rem 1rem;
+      margin: 1.25rem 0 1.35rem;
+      border-top: 1.5px dashed var(--blue-dark);
+      border-bottom: 1.5px dashed var(--blue-dark);
     }
 
-    .final-prelude p {
+    .prelude-note p {
       font-family: 'Times New Roman', Times, serif;
       font-style: italic;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--ink);
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto;
     }
 
-    /* 6º Vale Especial */
-    .final-voucher {
+    .namoro-voucher {
       background: #FFFFFF;
-      border: 2px solid var(--blue);
+      border: 2px solid var(--blue-dark);
       border-radius: 14px;
-      padding: 1.6rem 1.5rem;
+      padding: 1.5rem;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(82, 155, 252, 0.18);
-      transition: transform 0.25s ease;
+      box-shadow: 0 10px 24px rgba(29, 95, 214, 0.22);
+      transition: transform 0.2s ease;
     }
 
-    .final-voucher:hover {
+    .namoro-voucher:hover {
       transform: translateY(-2px);
     }
 
-    .final-voucher .voucher-name {
-      font-size: 1.6rem;
-      color: var(--bg-red);
+    .namoro-voucher .voucher-heading {
+      font-size: 1.55rem;
     }
 
-    .final-voucher.revealed {
-      background: var(--bg-red);
+    .namoro-voucher.open {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+    }
+
+    .namoro-voucher.open .voucher-label,
+    .namoro-voucher.open .voucher-heading,
+    .namoro-voucher.open .voucher-content {
+      color: #FFFFFF;
+      border-top-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .namoro-voucher.open .voucher-content {
+      font-size: 1.3rem;
+      line-height: 1.55;
+    }
+
+    /* Rodapé fixo em todas as abas */
+    .craft-footer {
+      width: 100%;
+      text-align: center;
+      padding: 1.25rem 1rem 2rem;
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
       color: var(--cream);
-      border-color: var(--blue);
+      border-top: 1px dashed rgba(245, 226, 215, 0.45);
+      position: relative;
+      z-index: 2;
     }
 
-    .final-voucher.revealed .voucher-num {
-      color: var(--cream);
-    }
-
-    .final-voucher.revealed .voucher-name {
-      color: var(--cream);
-    }
-
-    .final-voucher.revealed .voucher-detail {
-      color: var(--cream);
-      border-top-color: rgba(245, 226, 215, 0.35);
-      font-size: 1.45rem;
-      font-weight: 400;
-    }
-
-    @keyframes fadeSlide {
+    @keyframes fadeCraft {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     @media (max-width: 540px) {
-      .vinyl-section {
+      .vinyl-card {
         flex-direction: column;
         text-align: center;
       }
-      .vinyl-caption {
-        justify-content: center;
-      }
-      .letter-box {
-        padding: 1.75rem 1.25rem;
+      .letter-sheet,
+      .craft-panel {
+        padding: 1.6rem 1.15rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
+  <!-- Detalhe lateral esquerdo (linha e ponto bordado) -->
+  <svg class="side-craft left" viewBox="0 0 44 800" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M22 0 Q8 120 26 240 T18 480 T28 800" fill="none" stroke="#F5E2D7" stroke-width="1.6" stroke-dasharray="6 5" />
+    <path d="M12 80 L20 88 M20 80 L12 88" stroke="#1D5FD6" stroke-width="2" />
+    <path d="M26 260 L34 268 M34 260 L26 268" stroke="#F5E2D7" stroke-width="2" />
+    <path d="M10 500 L18 508 M18 500 L10 508" stroke="#1D5FD6" stroke-width="2" />
+    <path d="M24 690 L32 698 M32 690 L24 698" stroke="#F5E2D7" stroke-width="2" />
+  </svg>
 
-    <!-- MÚSICA COM ESTÉTICA DE VINIL -->
-    <section class="vinyl-section" aria-label="Trilha sonora">
-      <div class="vinyl-disc" aria-hidden="true">
-        <div class="vinyl-label">
-          <div class="vinyl-hole"></div>
-        </div>
-      </div>
+  <!-- Detalhe lateral direito -->
+  <svg class="side-craft right" viewBox="0 0 44 800" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M22 0 Q8 120 26 240 T18 480 T28 800" fill="none" stroke="#F5E2D7" stroke-width="1.6" stroke-dasharray="6 5" />
+    <path d="M12 80 L20 88 M20 80 L12 88" stroke="#1D5FD6" stroke-width="2" />
+    <path d="M26 260 L34 268 M34 260 L26 268" stroke="#F5E2D7" stroke-width="2" />
+    <path d="M10 500 L18 508 M18 500 L10 508" stroke="#1D5FD6" stroke-width="2" />
+    <path d="M24 690 L32 698 M32 690 L24 698" stroke="#F5E2D7" stroke-width="2" />
+  </svg>
 
-      <div class="spotify-side">
-        <p class="vinyl-caption">
-          <span class="blue-dot"></span>
-          Lado A &bull; Eternamente — Gal Costa
-        </p>
-        <iframe
-          style="border-radius:10px"
-          src="https://open.spotify.com/embed/track/1ngbz6irbfEmpsYcZhzX6L?utm_source=generator"
-          width="100%"
-          height="80"
-          frameborder="0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy">
-        </iframe>
-      </div>
-    </section>
-
-    <!-- BOTÃO MINIMALISTA ANTES DA CARTA -->
-    <div class="letter-trigger-area">
-      <button class="minimal-trigger" onclick="toggleLetter()">
-        ABRA A CARTINHA PARA UMA SURPRESA
-      </button>
+  <!-- Faixa rodando lá em cima -->
+  <div class="marquee-banner" aria-label="feliz três anos, maria luísa">
+    <div class="marquee-track">
+      <span class="marquee-item">feliz três anos, maria luísa</span>
+      <span class="marquee-item">✦</span>
+      <span class="marquee-item">feliz três anos, maria luísa</span>
+      <span class="marquee-item">✦</span>
+      <span class="marquee-item">feliz três anos, maria luísa</span>
+      <span class="marquee-item">✦</span>
+      <span class="marquee-item">feliz três anos, maria luísa</span>
+      <span class="marquee-item">✦</span>
     </div>
+  </div>
 
-    <!-- CARTA -->
-    <article class="letter-box" id="letterBox">
-      <div class="letter-top">
-        <span>Para Maria Luísa</span>
-        <span>Eternamente</span>
-      </div>
+  <div class="page-shell">
 
-      <h1 class="letter-title">Meu maior amor. Eu te amo com todo meu coração.</h1>
-
-      <!-- EDITE O TEXTO DA SUA CARTA AQUI SE QUISER -->
-      <p class="letter-text">
-        Fiz esse pequeno espaço para guardar um pouco da nossa história, dos lugares por onde passamos e de tudo o que eu sinto por você. Cada detalhe aqui foi pensado com calma para te lembrar o quanto você transforma os meus dias.
-      </p>
-
-      <div class="letter-sign">Com todo o meu amor.</div>
-    </article>
-
-    <!-- ABAS DE NAVEGAÇÃO -->
-    <nav class="tabs-bar" aria-label="Momentos do site">
-      <button class="tab-pill active" onclick="switchTab('mapas', this)">Mapas</button>
-      <button class="tab-pill" onclick="switchTab('jardim', this)">Jardim</button>
-      <button class="tab-pill" onclick="switchTab('jogo', this)">Joguinho</button>
-      <button class="tab-pill" onclick="switchTab('presentes', this)">Presentes</button>
+    <!-- Abas sempre no topo -->
+    <nav class="top-tabs" aria-label="Navegação do site">
+      <button class="tab-btn active" onclick="showTab('inicio', this)">Início</button>
+      <button class="tab-btn" onclick="showTab('mapas', this)">Mapas</button>
+      <button class="tab-btn" onclick="showTab('jardim', this)">Jardim</button>
+      <button class="tab-btn" onclick="showTab('joguinho', this)">Joguinho</button>
+      <button class="tab-btn" onclick="showTab('presentes', this)">Presentes</button>
     </nav>
 
-    <!-- ABA 1: MAPAS -->
-    <section class="tab-panel active" id="panel-mapas">
-      <h2 class="panel-title">Nossos Lugares</h2>
-      <p class="panel-subtitle">Toque nos pontos do mapa ou nos cartões abaixo para ler cada lembrança</p>
+    <!-- ABA INÍCIO: somente música (vinil) + cartinha -->
+    <section class="section-view active" id="view-inicio">
+      <div class="vinyl-card">
+        <div class="tape-strip" aria-hidden="true"></div>
 
-      <div class="minimal-map-canvas">
-        <svg class="map-svg" viewBox="0 0 600 220" role="img" aria-label="Mapa minimalista dos nossos lugares no Rio de Janeiro">
-          <!-- Linhas minimalistas da baía e ruas -->
-          <path d="M0 175 Q160 155 290 170 T600 140" fill="none" stroke="#529BFC" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6" />
-          <path d="M60 40 L210 95 L340 125 L490 165" fill="none" stroke="#BA3D35" stroke-width="1.5" opacity="0.35" />
-          <path d="M210 95 L265 155 L340 125" fill="none" stroke="#BA3D35" stroke-width="1.5" opacity="0.35" />
+        <div class="vinyl-rotor" aria-hidden="true">
+          <div class="vinyl-center">
+            <div class="vinyl-pinhole"></div>
+          </div>
+        </div>
 
-          <!-- 1. McDonald's da Central -->
-          <g class="map-pin" onclick="highlightPlace(0)">
-            <circle class="pin-outer" cx="75" cy="52" r="9" fill="#BA3D35" />
-            <circle cx="75" cy="52" r="3.5" fill="#F5E2D7" />
-            <text x="75" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Central</text>
-          </g>
-
-          <!-- 2. Odeon Cinema -->
-          <g class="map-pin" onclick="highlightPlace(4)">
-            <circle class="pin-outer" cx="175" cy="82" r="9" fill="#BA3D35" />
-            <circle cx="175" cy="82" r="3.5" fill="#F5E2D7" />
-            <text x="175" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Odeon</text>
-          </g>
-
-          <!-- 3. Botafogo Praia Shopping -->
-          <g class="map-pin" onclick="highlightPlace(1)">
-            <circle class="pin-outer" cx="275" cy="122" r="9" fill="#BA3D35" />
-            <circle cx="275" cy="122" r="3.5" fill="#F5E2D7" />
-            <text x="275" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Botafogo</text>
-          </g>
-
-          <!-- 4. Shopping Rio Sul -->
-          <g class="map-pin" onclick="highlightPlace(3)">
-            <circle class="pin-outer" cx="350" cy="148" r="9" fill="#BA3D35" />
-            <circle cx="350" cy="148" r="3.5" fill="#F5E2D7" />
-            <text x="350" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Rio Sul</text>
-          </g>
-
-          <!-- 5. UFRJ Praia Vermelha -->
-          <g class="map-pin" onclick="highlightPlace(2)">
-            <circle class="pin-outer" cx="435" cy="128" r="9" fill="#529BFC" />
-            <circle cx="435" cy="128" r="3.5" fill="#F5E2D7" />
-            <text x="435" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Praia Vermelha</text>
-          </g>
-
-          <!-- 6. Motel Vanity Copacabana -->
-          <g class="map-pin" onclick="highlightPlace(5)">
-            <circle class="pin-outer" cx="520" cy="168" r="9" fill="#BA3D35" />
-            <circle cx="520" cy="168" r="3.5" fill="#F5E2D7" />
-            <text x="520" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2B110F">Copacabana</text>
-          </g>
-        </svg>
+        <div class="vinyl-player-col">
+          <p class="vinyl-tag">Vinil &bull; Eternamente — Gal Costa</p>
+          <iframe
+            style="border-radius:10px"
+            src="https://open.spotify.com/embed/track/1ngbz6irbfEmpsYcZhzX6L?utm_source=generator"
+            width="100%"
+            height="80"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
       </div>
 
-      <div class="places-list" id="placesList">
-        <div class="place-item" onclick="highlightPlace(0)">
-          <h3 class="place-name">McDonald's da Central</h3>
-          <p class="place-caption">“minha agenda está sempre livre para você”</p>
+      <div class="letter-cta-wrap">
+        <button class="letter-open-btn" onclick="toggleLetterSheet()">
+          ABRA A CARTINHA PARA UMA SURPRESA
+        </button>
+      </div>
+
+      <article class="letter-sheet" id="letterSheet">
+        <div class="letter-meta">
+          <span>Para Maria Luísa</span>
+          <span>Três anos</span>
         </div>
 
-        <div class="place-item" onclick="highlightPlace(1)">
-          <h3 class="place-name">Botafogo Praia Shopping</h3>
-          <p class="place-caption">“escada shopping”</p>
+        <h1 class="letter-headline">Meu maior amor. Eu te amo com todo meu coração.</h1>
+
+        <p class="letter-paragraph">
+          Fiz esse pequeno espaço para guardar um pouco da nossa história, dos lugares por onde passamos e de tudo o que eu sinto por você. Cada detalhe foi pensado para te lembrar o quanto você transforma meus dias.
+        </p>
+
+        <div class="letter-closing">Com todo o meu amor.</div>
+      </article>
+    </section>
+
+    <!-- ABA MAPAS -->
+    <section class="section-view" id="view-mapas">
+      <div class="craft-panel">
+        <h2 class="craft-title">Mapas</h2>
+        <p class="craft-sub">Clique nos pontos do mapa ou nos cartões abaixo para navegar pelos nossos lugares</p>
+
+        <div class="interactive-map-box">
+          <svg class="map-svg" id="placesMapSvg" viewBox="0 0 600 225" role="img" aria-label="Mapa interativo dos nossos lugares">
+            <!-- Linhas de trajeto bordadas -->
+            <path d="M75 56 L175 84 L275 124 L350 152 L435 126 L520 170" fill="none" stroke="#1D5FD6" stroke-width="2" stroke-dasharray="5 5" />
+
+            <!-- 0: McDonald's da Central -->
+            <g class="map-node active" id="node-0" onclick="selectPlace(0)">
+              <circle class="node-ring" cx="75" cy="56" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="75" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">McDonald's Central</text>
+            </g>
+
+            <!-- 1: Botafogo Praia Shopping -->
+            <g class="map-node" id="node-1" onclick="selectPlace(1)">
+              <circle class="node-ring" cx="275" cy="124" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="275" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">Botafogo Praia</text>
+            </g>
+
+            <!-- 2: UFRJ Praia Vermelha -->
+            <g class="map-node" id="node-2" onclick="selectPlace(2)">
+              <circle class="node-ring" cx="435" cy="126" r="10" fill="#1D5FD6" stroke="#F5E2D7" stroke-width="2" />
+              <text x="435" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">UFRJ Praia Vermelha</text>
+            </g>
+
+            <!-- 3: Shopping Rio Sul -->
+            <g class="map-node" id="node-3" onclick="selectPlace(3)">
+              <circle class="node-ring" cx="350" cy="152" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="350" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">Shopping Rio Sul</text>
+            </g>
+
+            <!-- 4: Odeon Cinema -->
+            <g class="map-node" id="node-4" onclick="selectPlace(4)">
+              <circle class="node-ring" cx="175" cy="84" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="175" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">Odeon Cinema</text>
+            </g>
+
+            <!-- 5: Motel Vanity Copacabana -->
+            <g class="map-node" id="node-5" onclick="selectPlace(5)">
+              <circle class="node-ring" cx="520" cy="170" r="10" fill="#BA3D35" stroke="#F5E2D7" stroke-width="2" />
+              <text x="520" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#29100E">Motel Vanity</text>
+            </g>
+          </svg>
         </div>
 
-        <div class="place-item" onclick="highlightPlace(2)">
-          <h3 class="place-name">UFRJ Praia Vermelha</h3>
-          <p class="place-caption">“onde tudo começou”</p>
+        <div class="active-place-banner" id="activePlaceBanner">
+          <div class="active-place-title" id="activePlaceTitle">McDonald's da Central</div>
+          <div class="active-place-desc" id="activePlaceDesc">minha agenda esta sempre livre para voce</div>
         </div>
 
-        <div class="place-item" onclick="highlightPlace(3)">
-          <h3 class="place-name">Shopping Rio Sul</h3>
-          <p class="place-caption">“amo dividir meu dia com você”</p>
-        </div>
+        <div class="places-grid">
+          <button type="button" class="place-btn-card active" onclick="selectPlace(0)">
+            <div class="place-btn-name">McDonald's da Central</div>
+            <div class="place-btn-caption">minha agenda esta sempre livre para voce</div>
+          </button>
 
-        <div class="place-item" onclick="highlightPlace(4)">
-          <h3 class="place-name">Odeon Cinema</h3>
-          <p class="place-caption">“me sinto em um filme com você, e foi assim desde o início”</p>
-        </div>
+          <button type="button" class="place-btn-card" onclick="selectPlace(1)">
+            <div class="place-btn-name">Botafogo Praia Shopping</div>
+            <div class="place-btn-caption">escada shopping</div>
+          </button>
 
-        <div class="place-item" onclick="highlightPlace(5)">
-          <h3 class="place-name">Motel Vanity Copacabana</h3>
-          <p class="place-caption">“nem preciso dizer o motivo”</p>
+          <button type="button" class="place-btn-card" onclick="selectPlace(2)">
+            <div class="place-btn-name">UFRJ Praia Vermelha</div>
+            <div class="place-btn-caption">onde tudo começou</div>
+          </button>
+
+          <button type="button" class="place-btn-card" onclick="selectPlace(3)">
+            <div class="place-btn-name">Shopping Rio Sul</div>
+            <div class="place-btn-caption">amo dividir meu dia com voce</div>
+          </button>
+
+          <button type="button" class="place-btn-card" onclick="selectPlace(4)">
+            <div class="place-btn-name">Odeon Cinema</div>
+            <div class="place-btn-caption">me sinto em um filme com voce, e foi assim desde o inicio</div>
+          </button>
+
+          <button type="button" class="place-btn-card" onclick="selectPlace(5)">
+            <div class="place-btn-name">Motel Vanity Copacabana</div>
+            <div class="place-btn-caption">nem preciso dizer o motivo</div>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- ABA 2: JARDIM -->
-    <section class="tab-panel" id="panel-jardim">
-      <h2 class="panel-title">Jardim</h2>
-      <p class="panel-subtitle">Um pequeno gesto que floresce só para você</p>
+    <!-- ABA JARDIM -->
+    <section class="section-view" id="view-jardim">
+      <div class="craft-panel garden-center">
+        <h2 class="craft-title">Jardim</h2>
+        <p class="craft-sub">Toque no jardim para fazer surgir um lírio</p>
 
-      <div class="garden-stage">
-        <button class="garden-btn" onclick="bloomLily()">Tocar no jardim</button>
+        <button type="button" class="touch-garden-btn" onclick="openLilyGarden()">
+          Tocar no jardim
+        </button>
 
-        <div class="lily-reveal" id="lilyReveal">
-          <!-- Ilustração minimalista de um lírio -->
-          <svg class="lily-art" viewBox="0 0 140 140" role="img" aria-label="Lírio">
-            <path d="M70 74 L70 132" stroke="#4D7C56" stroke-width="3" stroke-linecap="round" fill="none" />
-            <path d="M70 108 Q44 98 34 114 Q52 120 70 108 Z" fill="#5E9168" />
-            <path d="M70 100 Q96 90 106 106 Q88 112 70 100 Z" fill="#5E9168" />
-            <!-- Pétalas -->
-            <path d="M70 74 C44 60 30 28 46 14 C60 26 66 48 70 74 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
-            <path d="M70 74 C96 60 110 28 94 14 C80 26 74 48 70 74 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
-            <path d="M70 74 C36 68 18 50 24 34 C42 36 58 54 70 74 Z" fill="#FBF1EB" stroke="#BA3D35" stroke-width="1.6" />
-            <path d="M70 74 C104 68 122 50 116 34 C98 36 82 54 70 74 Z" fill="#FBF1EB" stroke="#BA3D35" stroke-width="1.6" />
-            <path d="M70 74 C54 48 62 18 70 10 C78 18 86 48 70 74 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
-            <!-- Pistilo e estames -->
-            <line x1="70" y1="70" x2="58" y2="42" stroke="#529BFC" stroke-width="1.8" />
-            <circle cx="58" cy="41" r="3" fill="#BA3D35" />
-            <line x1="70" y1="70" x2="82" y2="42" stroke="#529BFC" stroke-width="1.8" />
-            <circle cx="82" cy="41" r="3" fill="#BA3D35" />
-            <line x1="70" y1="70" x2="70" y2="36" stroke="#529BFC" stroke-width="1.8" />
-            <circle cx="70" cy="35" r="3" fill="#BA3D35" />
+        <div class="lily-card-rise" id="lilyCardRise">
+          <svg class="lily-svg" viewBox="0 0 140 140" role="img" aria-label="Lírio">
+            <path d="M70 76 L70 132" stroke="#3B6E47" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M70 108 Q44 98 34 114 Q52 120 70 108 Z" fill="#4E875B" />
+            <path d="M70 100 Q96 90 106 106 Q88 112 70 100 Z" fill="#4E875B" />
+            <path d="M70 76 C44 60 30 28 46 14 C60 26 66 48 70 76 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
+            <path d="M70 76 C96 60 110 28 94 14 C80 26 74 48 70 76 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
+            <path d="M70 76 C36 68 18 50 24 34 C42 36 58 54 70 76 Z" fill="#FBF2EC" stroke="#BA3D35" stroke-width="1.6" />
+            <path d="M70 76 C104 68 122 50 116 34 C98 36 82 54 70 76 Z" fill="#FBF2EC" stroke="#BA3D35" stroke-width="1.6" />
+            <path d="M70 76 C54 48 62 18 70 10 C78 18 86 48 70 76 Z" fill="#FFFFFF" stroke="#BA3D35" stroke-width="1.6" />
+            <line x1="70" y1="72" x2="58" y2="44" stroke="#1D5FD6" stroke-width="1.8" />
+            <circle cx="58" cy="43" r="3" fill="#BA3D35" />
+            <line x1="70" y1="72" x2="82" y2="44" stroke="#1D5FD6" stroke-width="1.8" />
+            <circle cx="82" cy="43" r="3" fill="#BA3D35" />
+            <line x1="70" y1="72" x2="70" y2="38" stroke="#1D5FD6" stroke-width="1.8" />
+            <circle cx="70" cy="37" r="3" fill="#BA3D35" />
           </svg>
 
-          <p class="lily-text">
-            “Lírios porque eu sei que são suas favoritas, e já que em um relacionamento elas significam declaração sincera, quero dizer que meu amor por você é o mais genuíno e sincero do mundo. Te amo Maria Luísa.”
+          <p class="lily-declaration">
+            lirios porque eu sei que sao suas favoritas, e ja que em um relacionamento elas significam declaracao sincera, quero dizer que meu amor por voce e o mais genuino e sincero do mundo te amo maria luisa
           </p>
         </div>
       </div>
     </section>
 
-    <!-- ABA 3: JOGUINHO -->
-    <section class="tab-panel" id="panel-jogo">
-      <h2 class="panel-title">Mini Joguinho</h2>
-      <div class="game-container">
-        <p class="game-info" id="gameInfo">Encontre os 4 pares escondidos</p>
-        <div class="memory-board" id="memoryBoard"></div>
-        <button class="reset-btn" onclick="initMemoryGame()">Recomeçar</button>
+    <!-- ABA JOGUINHO -->
+    <section class="section-view" id="view-joguinho">
+      <div class="craft-panel game-wrap">
+        <h2 class="craft-title">Joguinho</h2>
+        <p class="craft-sub">Encontre os pares com as nossas personagens</p>
+
+        <p class="game-status-text" id="gameStatusText">Forme os 4 pares para completar</p>
+        <div class="game-grid" id="gameGrid"></div>
+        <button type="button" class="restart-game-btn" onclick="setupMemoryGame()">Reiniciar</button>
       </div>
     </section>
 
-    <!-- ABA 4 (ÚLTIMA): PRESENTES -->
-    <section class="tab-panel" id="panel-presentes">
-      <h2 class="panel-title">Vales Presentes</h2>
-      <p class="panel-subtitle">
-        O dinheiro falta, mas a vontade de te encher de presente não. Por isso, aqui estão alguns presentes para você nessa data:
-      </p>
+    <!-- ABA PRESENTES (ÚLTIMA) -->
+    <section class="section-view" id="view-presentes">
+      <div class="craft-panel">
+        <h2 class="craft-title">Vales Presentes</h2>
+        <p class="craft-sub">
+          o dinheiro falta mas a vontade de te encher de presente nao. por isso: aqui alguns presentes para voce nessa data.
+        </p>
 
-      <div class="vouchers-list">
-        <!-- Vale 1 -->
-        <div class="voucher" onclick="this.classList.toggle('revealed')">
-          <span class="voucher-num">Vale 01</span>
-          <h3 class="voucher-name">Vale Maquiagem</h3>
-          <p class="voucher-hint">Toque para abrir o vale</p>
-          <p class="voucher-detail">Com esse vale você pode comprar diversas maquiagens da Wonder.</p>
+        <div class="vouchers-grid">
+          <div class="gift-voucher" onclick="this.classList.toggle('open')">
+            <span class="voucher-label">Vale 01</span>
+            <h3 class="voucher-heading">vale maquiagem</h3>
+            <p class="voucher-tap">Toque para abrir</p>
+            <p class="voucher-content">com esse vale voce pode comprar diversas maquiagens da wonder</p>
+          </div>
+
+          <div class="gift-voucher" onclick="this.classList.toggle('open')">
+            <span class="voucher-label">Vale 02</span>
+            <h3 class="voucher-heading">vale plano jenny prioli</h3>
+            <p class="voucher-tap">Toque para abrir</p>
+            <p class="voucher-content">com esse vale voce tem acesso ilimitado ao plano pago da jenny</p>
+          </div>
+
+          <div class="gift-voucher" onclick="this.classList.toggle('open')">
+            <span class="voucher-label">Vale 03</span>
+            <h3 class="voucher-heading">vale beijinho</h3>
+            <p class="voucher-tap">Toque para abrir</p>
+            <p class="voucher-content">com esse vale voce pode ganhar infinitos beijos meus</p>
+          </div>
+
+          <div class="gift-voucher" onclick="this.classList.toggle('open')">
+            <span class="voucher-label">Vale 04</span>
+            <h3 class="voucher-heading">vale focault</h3>
+            <p class="voucher-tap">Toque para abrir</p>
+            <p class="voucher-content">com esse vale voce consegue ressucitar essa pessoa tao especial</p>
+          </div>
+
+          <div class="gift-voucher" onclick="this.classList.toggle('open')">
+            <span class="voucher-label">Vale 05</span>
+            <h3 class="voucher-heading">vale macarrao</h3>
+            <p class="voucher-tap">Toque para abrir</p>
+            <p class="voucher-content">com esse vale voce consegue com que sua namorada faca uma quantidade enorme de macarrao</p>
+          </div>
         </div>
 
-        <!-- Vale 2 -->
-        <div class="voucher" onclick="this.classList.toggle('revealed')">
-          <span class="voucher-num">Vale 02</span>
-          <h3 class="voucher-name">Vale Plano Jenny Prioli</h3>
-          <p class="voucher-hint">Toque para abrir o vale</p>
-          <p class="voucher-detail">Com esse vale você tem acesso ilimitado ao plano pago da Jenny.</p>
+        <div class="prelude-note">
+          <p>nao posso te dar muitas coisas, mas uma posso te dar, abra o ultimo vale e depois olhe pra mim.</p>
         </div>
 
-        <!-- Vale 3 -->
-        <div class="voucher" onclick="this.classList.toggle('revealed')">
-          <span class="voucher-num">Vale 03</span>
-          <h3 class="voucher-name">Vale Beijinho</h3>
-          <p class="voucher-hint">Toque para abrir o vale</p>
-          <p class="voucher-detail">Com esse vale você pode ganhar infinitos beijos meus.</p>
+        <div class="namoro-voucher" onclick="this.classList.toggle('open')">
+          <span class="voucher-label">Vale 06</span>
+          <h3 class="voucher-heading">quer namorar comigo de novo?</h3>
+          <p class="voucher-tap">Toque para abrir</p>
+          <p class="voucher-content">nao posso te dar muitas coisas, mas uma coisa muito especial eu posso, olhe para mim.</p>
         </div>
-
-        <!-- Vale 4 -->
-        <div class="voucher" onclick="this.classList.toggle('revealed')">
-          <span class="voucher-num">Vale 04</span>
-          <h3 class="voucher-name">Vale Foucault</h3>
-          <p class="voucher-hint">Toque para abrir o vale</p>
-          <p class="voucher-detail">Com esse vale você consegue ressuscitar essa pessoa tão especial.</p>
-        </div>
-
-        <!-- Vale 5 -->
-        <div class="voucher" onclick="this.classList.toggle('revealed')">
-          <span class="voucher-num">Vale 05</span>
-          <h3 class="voucher-name">Vale Macarrão</h3>
-          <p class="voucher-hint">Toque para abrir o vale</p>
-          <p class="voucher-detail">Com esse vale você consegue com que sua namorada faça uma quantidade enorme de macarrão.</p>
-        </div>
-      </div>
-
-      <!-- Aviso antes do último vale -->
-      <div class="final-prelude">
-        <p>“Não posso te dar muitas coisas, mas uma posso te dar: abra o último vale e depois olhe pra mim.”</p>
-      </div>
-
-      <!-- Vale 6: Vale Namoro -->
-      <div class="final-voucher" onclick="this.classList.toggle('revealed')">
-        <span class="voucher-num">Vale 06 &bull; O Último Presente</span>
-        <h3 class="voucher-name">Vale Namoro</h3>
-        <p class="voucher-hint">Toque para abrir</p>
-        <p class="voucher-detail">Você aceita namorar comigo novamente?</p>
       </div>
     </section>
 
   </div>
 
+  <!-- Rodapé em todas as abas -->
+  <footer class="craft-footer">
+    feito com amor por ana luiza
+  </footer>
+
   <script>
-    function toggleLetter() {
-      const box = document.getElementById('letterBox');
-      box.classList.toggle('open');
-      if (box.classList.contains('open')) {
-        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    function showTab(tabKey, btnEl) {
+      document.querySelectorAll('.section-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      const targetView = document.getElementById('view-' + tabKey);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+      if (btnEl) {
+        btnEl.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLetterSheet() {
+      const sheet = document.getElementById('letterSheet');
+      sheet.classList.toggle('open');
+      if (sheet.classList.contains('open')) {
+        sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
 
-    function switchTab(tabId, button) {
-      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-      document.querySelectorAll('.tab-pill').forEach(pill => pill.classList.remove('active'));
-
-      const selectedPanel = document.getElementById('panel-' + tabId);
-      if (selectedPanel) {
-        selectedPanel.classList.add('active');
+    const placesData = [
+      {
+        title: "McDonald's da Central",
+        desc: "minha agenda esta sempre livre para voce"
+      },
+      {
+        title: "Botafogo Praia Shopping",
+        desc: "escada shopping"
+      },
+      {
+        title: "UFRJ Praia Vermelha",
+        desc: "onde tudo começou"
+      },
+      {
+        title: "Shopping Rio Sul",
+        desc: "amo dividir meu dia com voce"
+      },
+      {
+        title: "Odeon Cinema",
+        desc: "me sinto em um filme com voce, e foi assim desde o inicio"
+      },
+      {
+        title: "Motel Vanity Copacabana",
+        desc: "nem preciso dizer o motivo"
       }
-      if (button) {
-        button.classList.add('active');
-      }
-    }
+    ];
 
-    function highlightPlace(index) {
-      const items = document.querySelectorAll('.place-item');
-      items.forEach((item, idx) => {
-        item.classList.toggle('selected', idx === index);
+    function selectPlace(index) {
+      document.querySelectorAll('.map-node').forEach((node, i) => {
+        node.classList.toggle('active', i === index);
       });
-      if (items[index]) {
-        items[index].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.querySelectorAll('.place-btn-card').forEach((card, i) => {
+        card.classList.toggle('active', i === index);
+      });
+
+      const chosen = placesData[index];
+      if (chosen) {
+        document.getElementById('activePlaceTitle').textContent = chosen.title;
+        document.getElementById('activePlaceDesc').textContent = chosen.desc;
       }
     }
 
-    function bloomLily() {
-      const lily = document.getElementById('lilyReveal');
-      lily.classList.add('bloomed');
+    function openLilyGarden() {
+      const lily = document.getElementById('lilyCardRise');
+      lily.classList.add('visible');
       lily.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    // Mini jogo da memória
-    const icons = ['♥', '✿', '♪', '✦'];
-    let deck = [];
-    let openTiles = [];
-    let pairsFound = 0;
-    let busy = false;
+    // SVG das duas personagens baseadas na foto de massinha
+    const svgCoquinhosVerdes = `
+      <svg viewBox="0 0 80 80" width="54" height="54" aria-label="Personagem cabelo verde com dois coquinhos">
+        <circle cx="24" cy="24" r="11" fill="#236B38" />
+        <circle cx="56" cy="24" r="11" fill="#236B38" />
+        <circle cx="40" cy="44" r="21" fill="#F2D7B6" stroke="#29100E" stroke-width="1.5" />
+        <circle cx="33" cy="41" r="2.8" fill="#29100E" />
+        <circle cx="47" cy="41" r="2.8" fill="#29100E" />
+        <path d="M31 50 Q40 58 49 50" fill="none" stroke="#29100E" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+    `;
 
-    function initMemoryGame() {
-      const board = document.getElementById('memoryBoard');
-      const info = document.getElementById('gameInfo');
-      board.innerHTML = '';
-      openTiles = [];
-      pairsFound = 0;
-      busy = false;
-      info.textContent = 'Encontre os 4 pares escondidos';
+    const svgCabeloVermelho = `
+      <svg viewBox="0 0 80 80" width="54" height="54" aria-label="Personagem moreninha de cabelo vermelho">
+        <path d="M18 42 Q20 16 40 16 Q60 16 62 42 L64 62 L54 62 L53 38 L27 38 L26 62 L16 62 Z" fill="#B8292F" />
+        <circle cx="40" cy="44" r="18" fill="#B67A4B" stroke="#29100E" stroke-width="1.5" />
+        <circle cx="34" cy="42" r="2.7" fill="#29100E" />
+        <circle cx="46" cy="42" r="2.7" fill="#29100E" />
+        <path d="M32 50 Q40 57 48 50" fill="none" stroke="#29100E" stroke-width="2.4" stroke-linecap="round" />
+      </svg>
+    `;
 
-      deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+    const svgLacoAzul = `
+      <svg viewBox="0 0 80 80" width="52" height="52" aria-label="Laço azul bordado">
+        <path d="M40 40 L20 26 L20 54 Z" fill="#1D5FD6" />
+        <path d="M40 40 L60 26 L60 54 Z" fill="#1D5FD6" />
+        <circle cx="40" cy="40" r="6" fill="#F5E2D7" stroke="#1345A3" stroke-width="2" />
+      </svg>
+    `;
 
-      deck.forEach(symbol => {
+    const svgFlorBordada = `
+      <svg viewBox="0 0 80 80" width="52" height="52" aria-label="Flor bordada">
+        <circle cx="40" cy="24" r="9" fill="#BA3D35" />
+        <circle cx="40" cy="56" r="9" fill="#BA3D35" />
+        <circle cx="24" cy="40" r="9" fill="#BA3D35" />
+        <circle cx="56" cy="40" r="9" fill="#BA3D35" />
+        <circle cx="40" cy="40" r="8" fill="#F5E2D7" stroke="#1D5FD6" stroke-width="2" />
+      </svg>
+    `;
+
+    const gamePairs = [
+      { id: 'coquinhos', html: svgCoquinhosVerdes },
+      { id: 'ruiva', html: svgCabeloVermelho },
+      { id: 'laco', html: svgLacoAzul },
+      { id: 'flor', html: svgFlorBordada }
+    ];
+
+    let boardDeck = [];
+    let selectedTiles = [];
+    let completedPairs = 0;
+    let gameLocked = false;
+
+    function setupMemoryGame() {
+      const grid = document.getElementById('gameGrid');
+      const status = document.getElementById('gameStatusText');
+      grid.innerHTML = '';
+      selectedTiles = [];
+      completedPairs = 0;
+      gameLocked = false;
+      status.textContent = 'Forme os 4 pares para completar';
+
+      boardDeck = [...gamePairs, ...gamePairs].sort(() => Math.random() - 0.5);
+
+      boardDeck.forEach(item => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'tile';
-        btn.dataset.symbol = symbol;
-        btn.textContent = '·';
-        btn.onclick = () => handleTileClick(btn);
-        board.appendChild(btn);
+        btn.className = 'char-tile';
+        btn.dataset.pairId = item.id;
+        btn.innerHTML = `<span class="tile-back-mark">✦</span>`;
+        btn.onclick = () => onTileSelect(btn, item.html);
+        grid.appendChild(btn);
       });
     }
 
-    function handleTileClick(tile) {
-      if (busy || tile.classList.contains('open') || tile.classList.contains('done')) return;
+    function onTileSelect(tile, svgHtml) {
+      if (gameLocked || tile.classList.contains('flipped') || tile.classList.contains('matched')) {
+        return;
+      }
 
-      tile.classList.add('open');
-      tile.textContent = tile.dataset.symbol;
-      openTiles.push(tile);
+      tile.classList.add('flipped');
+      tile.innerHTML = svgHtml;
+      selectedTiles.push(tile);
 
-      if (openTiles.length === 2) {
-        busy = true;
-        const [a, b] = openTiles;
-        if (a.dataset.symbol === b.dataset.symbol) {
-          a.classList.add('done');
-          b.classList.add('done');
-          pairsFound += 1;
-          openTiles = [];
-          busy = false;
+      if (selectedTiles.length === 2) {
+        gameLocked = true;
+        const [first, second] = selectedTiles;
+        if (first.dataset.pairId === second.dataset.pairId) {
+          first.classList.add('matched');
+          second.classList.add('matched');
+          completedPairs += 1;
+          selectedTiles = [];
+          gameLocked = false;
 
-          if (pairsFound === icons.length) {
-            document.getElementById('gameInfo').textContent =
-              'Você encontrou todos! Agora pode ir para a aba Presentes.';
+          if (completedPairs === gamePairs.length) {
+            document.getElementById('gameStatusText').textContent =
+              'Você completou todos os pares!';
           }
         } else {
           setTimeout(() => {
-            a.classList.remove('open');
-            b.classList.remove('open');
-            a.textContent = '·';
-            b.textContent = '·';
-            openTiles = [];
-            busy = false;
-          }, 650);
+            first.classList.remove('flipped');
+            second.classList.remove('flipped');
+            first.innerHTML = `<span class="tile-back-mark">✦</span>`;
+            second.innerHTML = `<span class="tile-back-mark">✦</span>`;
+            selectedTiles = [];
+            gameLocked = false;
+          }, 700);
         }
       }
     }
 
-    initMemoryGame();
+    setupMemoryGame();
   </script>
 </body>
 </html>
